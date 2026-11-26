@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Harness Evolver｜Evolver–Harness 双层进化与 Patch 效果诊断</title><style>
+:root{--ink:#202832;--muted:#647184;--blue:#315f9c;--line:#dce2e9;--pale:#edf3fc;--bg:#fff;--side:#f7f8fa;--shadow:0 2px 12px #23324a08}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;font-size:15px;line-height:1.75;background:white}
+aside{position:fixed;inset:0 auto 0 0;width:240px;background:var(--side);border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;z-index:5}
+.brand{font-size:17px;line-height:1.5;font-weight:700;padding:4px 10px 20px}.brand small{display:block;font-size:11px;font-weight:600;color:#677587;letter-spacing:.14em;margin-bottom:5px}
+nav{display:grid;gap:5px}nav a{padding:11px 12px;border-radius:7px;text-decoration:none;font-size:13px;color:#586679}nav a b{display:inline-block;color:#8794a7;width:32px;font-size:11px}nav a:hover,nav a.active{background:#e6edf8;color:var(--blue)}
+.topbar{height:60px;position:fixed;top:0;left:240px;right:0;border-bottom:1px solid var(--line);background:#ffffffed;backdrop-filter:blur(8px);z-index:4;display:flex;justify-content:space-between;align-items:center;padding:0 30px}.topbar strong{font-size:13px;color:#586779}.topbar button{font:inherit;padding:6px 12px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:7px;cursor:pointer;color:#425162}.topbar button:hover{background:#edf3fc}
+main{margin-left:240px;padding:60px 42px 60px;max-width:1800px}
+.page{padding:40px 0 54px;max-width:1380px;margin:auto;border-bottom:1px solid var(--line);min-height:640px}.eyebrow{font-weight:700;font-size:11px;color:var(--blue);letter-spacing:.12em;margin-bottom:10px}.titleline{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}h1{font-size:34px;line-height:1.3;margin:0 0 13px}h2{font-size:26px;line-height:1.4;margin:0 0 16px}h3{font-size:16px;margin:0 0 7px}.lead{font-size:16px;max-width:1200px;color:#526071;margin:0 0 18px}.diagram{border:1px solid var(--line);border-radius:10px;padding:16px 16px 10px;box-shadow:var(--shadow);background:#fff;overflow-x:auto}.diagram svg{display:block;width:100%;height:auto;min-width:850px;max-width:1400px;margin:auto}.diagram figcaption{font-size:12px;color:var(--muted);text-align:center;padding:5px 4px 2px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{border:1px solid var(--line);border-radius:10px;padding:17px 19px;background:#fff}.card.blue{background:#f7faff;border-color:#cbdaee}.card.sand{background:#fffaf2;border-color:#eadbc4}.card p{font-size:14px;color:#536071;margin:6px 0}.card h3{font-size:16px}.caption{font-size:13px;color:var(--muted)}
+.tablewrap{border:1px solid var(--line);border-radius:9px;overflow:auto;margin:16px 0}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th{background:#f5f7fa;color:#556477;font-size:13px;font-weight:700}th,td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font-weight:650;color:#2f4157;white-space:nowrap}
+.code{border-radius:9px;background:#f5f7fa;border:1px solid var(--line);padding:13px 17px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.7;white-space:pre-wrap;overflow:auto}.note{background:#f7f9fc;border-left:3px solid #8fabce;padding:13px 16px;color:#4b5b6d;border-radius:0 6px 6px 0;margin:16px 0;font-size:14px}.note strong{color:#253c5b}.muted{color:var(--muted)}.ref{font-size:12px;color:var(--muted);margin-top:20px}.ref a{color:var(--blue);text-decoration:none}
+.present aside{display:none}.present .topbar{left:0}.present main{margin-left:0;padding:60px 5vw}.present .page{max-width:1450px}.present .page:not(.show){display:none}.present .page{min-height:calc(100vh - 60px);border:0;padding:22px 0}.present h2{font-size:30px}.present .diagram svg{max-width:1550px}.present .page .grid3 .card p{font-size:16px}
+@media(max-width:950px){.grid,.grid3{grid-template-columns:1fr}aside{width:180px}.topbar{left:180px}main{margin-left:180px;padding:60px 20px}.diagram svg{min-width:650px}}
+@media(max-width:600px){aside{display:none}.topbar{left:0}main{margin-left:0;padding:60px 12px}.topbar strong{display:none}h2{font-size:23px}.diagram svg{min-width:850px}}
+@media print{aside,.topbar{display:none!important}main{margin:0;padding:0}.page{break-after:page;min-height:0;padding:20px 15px}.diagram{box-shadow:none}.diagram svg{min-width:0}.present .page:not(.show){display:block}}
+</style>
+<style>
+:root{--green:#376b58;--mint:#edf7f2;--sand:#fbf4e9;--orange:#98622a;--rose:#fff4f4;--red:#9b5558}
+.page{min-height:auto;padding-bottom:55px}
+.page h3{font-size:16px;margin:15px 0 7px}
+.diagram svg{min-width:740px}
+.diagram text{font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',Arial,sans-serif}
+.dark-card{background:#eff4fb;border:1px solid #cbd9ea;border-radius:9px;padding:16px 19px}
+.section-intro{color:#516174;margin:-3px 0 20px;max-width:1200px;font-size:15px}
+.grid3 .card,.grid .card{min-width:0}
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.step-card{border:1px solid var(--line);background:#fff;border-radius:9px;padding:16px 17px;min-width:0}
+.step-card strong{display:block;color:#253d5b;margin-bottom:6px}
+.step-card .sub{font-size:12px;font-weight:700;color:#6483ac;letter-spacing:.07em}
+.step-card p{margin:5px 0;color:#526071;font-size:14px}
+.phase{color:#315f9c;font-size:11px;font-weight:700;letter-spacing:.11em}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.diff-line-minus{display:block;background:#fff1f1;color:#8a4149;padding:2px 9px}
+.diff-line-plus{display:block;background:#edf7f2;color:#2f6a52;padding:2px 9px}
+.signal-good{color:#2d6e56;font-weight:700}.signal-bad{color:#98535c;font-weight:700}.signal-neutral{color:#a17133;font-weight:700}
+.decision{display:grid;grid-template-columns:120px 1fr;gap:10px;align-items:stretch;margin:11px 0}
+.decision .decision-name{border-radius:8px;background:#edf3fc;border:1px solid #c7d8ef;display:flex;align-items:center;justify-content:center;font-weight:700;color:#315f9c;padding:10px}
+.decision .decision-body{border:1px solid var(--line);border-radius:8px;padding:11px 16px;color:#425267;background:#fff}
+.small-note{color:#697687;font-size:12px}
+.highlight-panel{background:#f7faff;border:1px solid #cbd9ed;padding:15px 18px;border-radius:10px}
+.pill{display:inline-block;padding:2px 7px;border-radius:5px;font-size:11px;font-weight:700;vertical-align:middle;background:#edf3fc;color:#315f9c}
+.pill.orange{background:#fbf4e9;color:#946531}
+.pill.green{background:#edf7f2;color:#376b58}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}
+.timeline{border:1px solid var(--line);border-radius:10px;padding:16px 17px;background:#fff}
+.timeline strong{display:block;margin-bottom:6px;color:#2d4260}
+.timeline ol{margin:5px 0 0;padding-left:19px}.timeline li{margin:5px 0;color:#506075;font-size:13px}
+.tablewrap table tr:last-child td{border-bottom:0}
+@media(max-width:950px){.stack,.dual{grid-template-columns:1fr}.diagram svg{min-width:750px}}
+@media print{.page{break-after:page}.diagram svg{min-width:0;max-width:100%}.stack{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head><body>
+<aside><div class="brand"><small>RESEARCH ARCHITECTURE</small>Harness Evolver<br/>双层进化与 Patch 效果诊断</div><nav><a href="#executor"><b>00</b>执行 Agent 与架构</a><a href="#overview"><b>01</b>双层总体架构</a><a href="#loops"><b>02</b>双层进化机制</a><a href="#patch"><b>03</b>Patch 差异与预期行为</a><a href="#fork"><b>04</b>候选续跑验证</a><a href="#effect"><b>05</b>多维效果判定</a><a href="#case"><b>06</b>效果判定案例</a><a href="#components"><b>07</b>组件职责</a></nav></aside>
+<header class="topbar"><strong id="cur">00 / 执行 Agent 与 ReAct 架构</strong><div><button onclick="move(-1)">←</button> <button onclick="move(1)">→</button> <button id="pres" onclick="togglePresentation()">演示模式</button></div></header>
+<main><section class="page" data-title="执行 Agent 与 ReAct 架构" id="executor"><div class="eyebrow">00 / EXECUTOR</div>
+<h2>当前执行 Agent：mini-SWE-agent</h2>
+<p class="lead">目前接入的 Executor 是 <strong>mini-SWE-agent</strong>。它采用 <strong>ReAct 风格的工具调用循环</strong>：模型根据任务和历史选择动作，读取执行反馈，再决定下一步。当前实现使用结构化 Bash 工具调用，循环由 <span class="mono">DefaultAgent</span> 驱动。</p>
+<figure class="diagram" aria-labelledby="executor-caption">
+<svg role="img" aria-labelledby="executor-svg-title executor-svg-desc" viewBox="0 0 1120 335" xmlns="http://www.w3.org/2000/svg">
+<title id="executor-svg-title">mini-SWE-agent 执行架构</title>
+<desc id="executor-svg-desc">任务进入模型决策、Bash 执行和观察反馈循环。下一次查询前可保存检查点，未来从同一检查点恢复并发起新的决策。提交后，独立 Verifier 验证最终产物。</desc>
+<defs>
+<marker id="exec-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#315f9c"/></marker>
+<marker id="exec-green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#376b58"/></marker>
+</defs>
+<rect x="164" y="23" width="758" height="208" rx="14" fill="#f7faff" stroke="#cbd9ed"/>
+<text x="185" y="49" font-size="16" font-weight="700" fill="#315f9c">DefaultAgent · ReAct 风格执行循环</text>
+<g stroke="#315f9c" stroke-width="2" fill="none" marker-end="url(#exec-arrow)">
+<path d="M147 113 H186"/><path d="M397 113 H434"/><path d="M646 113 H683"/>
+<path d="M792 158 V200 H292 V163"/><path d="M897 113 H955"/>
+</g>
+<g stroke="#376b58" stroke-width="2" fill="none" marker-end="url(#exec-green-arrow)">
+<path d="M792 201 V263"/>
+<path d="M350 292 H292 V215" stroke-dasharray="6 5"/>
+</g>
+<g stroke-width="1.2">
+<rect x="12" y="80" width="135" height="67" rx="10" fill="#f5f7fa" stroke="#dce2e9"/>
+<rect x="188" y="70" width="209" height="87" rx="11" fill="#eaf1fc" stroke="#b8cceb"/>
+<rect x="436" y="70" width="210" height="87" rx="11" fill="#eaf1fc" stroke="#b8cceb"/>
+<rect x="685" y="70" width="212" height="87" rx="11" fill="#eaf1fc" stroke="#b8cceb"/>
+<rect x="957" y="70" width="151" height="87" rx="11" fill="#fbf4e9" stroke="#dec49a"/>
+<rect x="351" y="265" width="465" height="60" rx="10" fill="#edf7f2" stroke="#acd0bd"/>
+</g>
+<g text-anchor="middle" fill="#203b59" font-size="17" font-weight="700">
+<text x="79" y="118">任务说明</text><text x="292" y="101">模型决策</text><text x="541" y="101">动作执行</text><text x="791" y="101">观察反馈</text><text x="1033" y="101">独立 Verifier</text>
+<text x="583" y="288" fill="#376b58">Checkpoint · 保存消息历史与环境状态</text>
+</g>
+<g text-anchor="middle" fill="#465b75" font-size="13">
+<text x="292" y="128">读取历史，选择 Bash 工具</text>
+<text x="541" y="128">通过 Docker 运行命令</text>
+<text x="791" y="128">追加退出码与终端输出</text>
+<text x="1033" y="128">验收产物并给出 Reward</text>
+<text x="927" y="99">提交</text>
+<text x="528" y="191">带着更新后的历史进入下一轮</text>
+<text x="583" y="310" fill="#376b58">恢复后从下一次模型调用分叉</text>
+<text x="836" y="251" fill="#376b58">安全边界保存</text>
+</g>
+</svg>
+<figcaption class="caption" id="executor-caption">蓝色表示执行与验分流程，绿色表示检查点保存和恢复。</figcaption>
+</figure>
+<div class="grid">
+  <div class="card"><h3>Checkpoint 接在执行循环的边界</h3><p>动作执行和观察写入完成后，可在安全边界保存消息历史与环境状态。恢复后，从下一次模型调用继续；多个分支可以从同一个保存状态出发。</p></div>
+  <div class="card"><h3>Executor 与 Evolver 的分工</h3><p>Executor 跑任务并产生轨迹，独立 Verifier 检查最终产物。Evolver 负责提出和复盘 Harness Patch。</p></div>
+</div>
+</section>
+<section class="page" data-title="双层进化总体架构" id="overview"><div class="eyebrow">01 / OVERVIEW</div><h2>Evolver–Harness 双层进化：从修订证据到模型更新</h2><p class="lead">采用 Evo² 风格的 <strong>Proposer–Reflector 共享模型</strong>：内循环固定 Evolver 参数并迭代 Harness 代码；外循环把内层产生的、经过验证的 Revision 数据用于更新 Evolver 权重。Checkpoint 候选续跑验证与 Patch Effect Analyzer 均属于内层的评估基础设施。</p><figure class="diagram"><svg aria-label="双层进化总架构，外循环训练Evolver，内循环迭代Harness，Agent任务执行是评估模块" role="img" viewbox="0 0 1250 1035" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="eva1" markerheight="9" markerwidth="9" orient="auto" refx="8.2" refy="4.5" viewbox="0 0 9 9"><path d="M0 0 L9 4.5 L0 9 Z" fill="#8494aa"></path></marker>
+<marker id="eva1blue" markerheight="9" markerwidth="9" orient="auto" refx="8.2" refy="4.5" viewbox="0 0 9 9"><path d="M0 0 L9 4.5 L0 9 Z" fill="#315f9c"></path></marker>
+</defs><rect fill="#fcfdff" height="994" rx="13" stroke="#b3c9e1" stroke-width="1.6" width="1214" x="18" y="18"></rect><text fill="#315f9c" font-size="15" font-weight="700" text-anchor="start" x="42" y="49">OUTER LOOP · EVOLVER EVOLUTION</text><text fill="#6a7d95" font-size="12" font-weight="400" text-anchor="start" x="42" y="71">在多轮 Harness 迭代后利用已验证的 Revision 数据更新模型参数</text><rect fill="#edf3fc" height="82" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="355" x="106" y="91"></rect><text fill="#587ca5" font-size="11" font-weight="700" text-anchor="start" x="120" y="111">MODEL · FIXED DURING INNER LOOP</text><text fill="#243952" font-size="19" font-weight="700" text-anchor="middle" x="283.5" y="133">Evolver πθₘ</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="283.5" y="157">共享权重 · Proposer / Reflector 两种角色</text><rect fill="#edf3fc" height="82" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="298" x="850" y="91"></rect><text fill="#587ca5" font-size="11" font-weight="700" text-anchor="start" x="864" y="111">UPDATED MODEL</text><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="999.0" y="133">Evolver πθₘ₊₁</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="999.0" y="157">训练后的模型 · 进入下一轮搜索</text><rect fill="#fff" height="620" rx="12" stroke="#9ebecf" stroke-width="1.4" width="1090" x="82" y="207"></rect><text fill="#376b58" font-size="14" font-weight="700" text-anchor="start" x="101" y="237">INNER LOOP · HARNESS EVOLUTION</text><text fill="#5d7880" font-size="12" font-weight="400" text-anchor="start" x="101" y="258">固定 Evolver 参数 θₘ 与 Executor 权重；修改对象是 Harness 代码 Hₖ → Hₖ₊₁</text><rect fill="#edf3fc" height="76" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="244" x="152" y="278"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="274.0" y="311">Proposer</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="274.0" y="335">整理故障案例并提出 Patch</text><rect fill="#fff" height="76" rx="9" stroke="#cad5e1" stroke-width="1.25" width="244" x="477" y="278"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="599.0" y="311">Patch Analyzer</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="599.0" y="335">Diff / Hook / 生效范围</text><rect fill="#fbf4e9" height="76" rx="9" stroke="#e0c9a8" stroke-width="1.25" width="275" x="802" y="278"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="939.5" y="311">Checkpoint Selector</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="939.5" y="335">确定候选验证起点</text><path d="M396 316 H477" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M721 316 H802" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M278 173 V278" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#edf3fc" height="64" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="263" x="489" y="394"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="620.5" y="427">Checkpoint s</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="620.5" y="451">可恢复的候选执行起点</text><path d="M939 354 V377 H621 V394" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#f7fafc" height="177" rx="10" stroke="#d1dce8" stroke-dasharray="6 5" stroke-width="1.2" width="1000" x="131" y="488"></rect><text fill="#5f7895" font-size="12" font-weight="700" text-anchor="start" x="151" y="515">TASK EXECUTION / PATCH VALIDATION  · 评估模块，不是进化循环</text><rect fill="#edf3fc" height="88" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="390" x="426" y="543"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="621" y="576">Patched Runner</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="621" y="600">Hₖ ⊕ p + 固定 Executor</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="621" y="618">候选轨迹 τ · 结果 R</text><path d="M621 458 V543" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#edf7f2" height="78" rx="9" stroke="#b8d7c7" stroke-width="1.25" width="357" x="428" y="700"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="606.5" y="733">Patch Effect Analyzer</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="606.5" y="757">Validity / Activation / Mechanism</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="606.5" y="775">Outcome / Regression → 结构化证据</text><path d="M621 631 V684 H607 V700" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#edf3fc" height="78" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="265" x="858" y="700"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="990.5" y="733">Reflector</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="990.5" y="757">KEEP / REVISE</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="990.5" y="775">提出下一轮修订</text><path d="M785 739 H858" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M991 778 V807 H112 V318 H152" fill="none" marker-end="url(#eva1blue)" stroke="#315f9c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#315f9c" font-size="11" font-weight="700" text-anchor="start" x="141" y="797">Revision → 下一轮 Patch</text><rect fill="#edf7f2" height="76" rx="9" stroke="#b8d7c7" stroke-width="1.25" width="292" x="334" y="881"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="480.0" y="914">已验证的修订样本</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="480.0" y="938">来自 Harness 迭代与完整任务验证</text><rect fill="#edf3fc" height="76" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="258" x="700" y="881"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="829.0" y="914">Evolver Training</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="829.0" y="938">SFT / DPO；可扩展 GRPO</text><path d="M1123 740 H1153 V854 H480 V881" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M626 919 H700" fill="none" marker-end="url(#eva1)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M958 919 H1191 V132 H1148" fill="none" marker-end="url(#eva1blue)" stroke="#315f9c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#445c77" font-size="13" font-weight="600" text-anchor="start" x="42" y="988">一次外循环：πθₘ 运行多轮 Harness Evolution → 筛选已验证的修订样本 → 更新为 πθₘ₊₁</text></svg><figcaption>图 1 · 外层用已验证的修订样本更新共享 Evolver 模型权重；内层在固定 θₘ 下通过 Proposer–Reflector 迭代 Harness；任务执行负责验证更新后的 Harness。蓝色回路表示修订或模型更新反馈。</figcaption></figure><div class="stack" style="margin-top:16px">
+<div class="step-card"><div class="phase">OUTER · MODEL EVOLUTION</div><h3>Evolver Evolution</h3><p>Proposer 与 Reflector 共享模型参数 <strong>θₘ</strong>。从多轮 Harness 迭代记录中筛选已验证的修订样本，并通过 SFT / DPO（可扩展 GRPO）得到 <strong>θₘ₊₁</strong>。</p></div>
+<div class="step-card"><div class="phase">INNER · CODE EVOLUTION</div><h3>Harness Evolution</h3><p>固定 θₘ，由 Proposer 诊断故障、整理案例并生成 Patch、运行候选验证、Reflector 诊断并迭代，使 Harness 从 <strong>Hₖ</strong> 发展到 <strong>Hₖ₊₁</strong>。</p></div>
+<div class="step-card"><div class="phase">EVALUATION · NO WEIGHT UPDATE</div><h3>Agent Task Execution</h3><p>同一 Checkpoint 上分别运行原始与候选 Harness；固定 Executor 输出轨迹和任务结果，为内层决策提供可核查的证据。</p></div>
+</div>
+<div class="note"><strong>核心变化：</strong>先让 Patch Analyzer 明确应观察的作用点，再由 Patch Effect Analyzer 根据执行事实生成可核查的效果画像。局部验证结论适用于该检查点状态。</div></section><section class="page" data-title="内外进化循环与任务执行" id="loops"><div class="eyebrow">02 / TWO LOOPS</div><h2>两个进化循环：Evolver 更新权重，Harness 更新代码</h2><p class="lead">双层架构中的“内循环”不是 Agent 的推理—工具调用，而是<strong>多轮 Harness Patch 搜索与修订</strong>；“外循环”才是基于这些轨迹和反馈对 Evolver 进行训练。Agent Execution 是内循环中的任务评估组件。</p><figure class="diagram"><svg aria-label="双层进化的更新对象：外循环更新模型参数，内循环更新Harness代码，Agent执行用于评估" role="img" viewbox="0 0 1180 665" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="eva2" markerheight="9" markerwidth="9" orient="auto" refx="8.2" refy="4.5" viewbox="0 0 9 9"><path d="M0 0 L9 4.5 L0 9 Z" fill="#8494aa"></path></marker>
+<marker id="eva2blue" markerheight="9" markerwidth="9" orient="auto" refx="8.2" refy="4.5" viewbox="0 0 9 9"><path d="M0 0 L9 4.5 L0 9 Z" fill="#315f9c"></path></marker>
+</defs><rect fill="#fbfdff" height="628" rx="12" stroke="#b4cae2" stroke-width="1.5" width="1144" x="18" y="18"></rect><text fill="#315f9c" font-size="14" font-weight="700" text-anchor="start" x="43" y="47">OUTER LOOP  ·  EVOLVER EVOLUTION</text><rect fill="#edf3fc" height="75" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="267" x="92" y="77"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="225.5" y="110">Evolver θₘ</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="225.5" y="134">本轮固定的模型权重</text><rect fill="#edf3fc" height="75" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="266" x="831" y="77"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="964.0" y="110">Evolver θₘ₊₁</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="964.0" y="134">训练后用于下一次 Harness 搜索</text><rect fill="#fff" height="324" rx="12" stroke="#a9cdbc" stroke-width="1.45" width="1040" x="70" y="181"></rect><text fill="#376b58" font-size="13" font-weight="700" text-anchor="start" x="93" y="207">INNER LOOP  ·  HARNESS EVOLUTION</text><rect fill="#edf3fc" height="75" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="206" x="111" y="244"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="214.0" y="277">Proposer</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="214.0" y="301">生成 Patch p</text><rect fill="#fbf4e9" height="75" rx="9" stroke="#e0c9a8" stroke-width="1.25" width="206" x="367" y="244"></rect><text fill="#243952" font-size="16" font-weight="700" text-anchor="middle" x="470.0" y="277">Patch / Checkpoint</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="470.0" y="301">Edit + State Selection</text><rect fill="#fff" height="75" rx="9" stroke="#cad5e1" stroke-width="1.25" width="206" x="623" y="244"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="726.0" y="277">Patch Validation</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="726.0" y="301">固定 Executor</text><rect fill="#edf3fc" height="75" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="206" x="878" y="244"></rect><text fill="#243952" font-size="18" font-weight="700" text-anchor="middle" x="981.0" y="277">Reflector</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="981.0" y="301">诊断并修订</text><path d="M317 281 H367" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M573 281 H623" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M829 281 H878" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M225 152 V181" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M981 244 V218 H94 V281 H111" fill="none" marker-end="url(#eva2blue)" stroke="#315f9c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#315f9c" font-size="11" font-weight="700" text-anchor="middle" x="594" y="238">Hₖ → Hₖ₊₁</text><rect fill="#f7f9fc" height="108" rx="9" stroke="#d0dbe8" stroke-dasharray="6 4" stroke-width="1.0" width="848" x="162" y="362"></rect><text fill="#687e98" font-size="12" font-weight="700" text-anchor="start" x="180" y="383">TASK EXECUTION · 只负责产生可比较的执行证据</text><rect fill="#edf3fc" height="50" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="365" x="544" y="406"></rect><text fill="#243952" font-size="15" font-weight="700" text-anchor="middle" x="726" y="439">Patched Runner · Hₖ ⊕ p</text><path d="M726 319 V406" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#edf7f2" height="70" rx="9" stroke="#b8d7c7" stroke-width="1.25" width="255" x="333" y="548"></rect><text fill="#243952" font-size="16" font-weight="700" text-anchor="middle" x="460.5" y="581">已验证的修订样本</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="460.5" y="605">关联轨迹、诊断和完整验证结果</text><rect fill="#edf3fc" height="70" rx="9" stroke="#b2c7e4" stroke-width="1.25" width="258" x="649" y="548"></rect><text fill="#243952" font-size="17" font-weight="700" text-anchor="middle" x="778.0" y="581">Model Update</text><text fill="#617085" font-size="12.5" font-weight="400" text-anchor="middle" x="778.0" y="605">SFT / DPO / optional GRPO</text><path d="M1084 282 H1101 V529 H461 V548" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M588 583 H649" fill="none" marker-end="url(#eva2)" stroke="#8494aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M907 583 H1135 V116 H1097" fill="none" marker-end="url(#eva2blue)" stroke="#315f9c" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg><figcaption>图 2 · 进化发生在两个尺度：内层修改 Hₖ，外层更新 θₘ；内层调用更新后的 Harness 执行任务验证。</figcaption></figure><div class="stack" style="margin-top:15px">
+<div class="step-card"><div class="phase">OUTER LOOP</div><h3>Evolver Evolution</h3><p>优化对象：<strong>πθ</strong>。汇总多个任务上的 Harness 进化轨迹，并利用真实验证过的 Revision 数据训练共享 Proposer–Reflector 模型。</p></div>
+<div class="step-card"><div class="phase">INNER LOOP</div><h3>Harness Evolution</h3><p>优化对象：<strong>H</strong>。固定当前 Evolver 参数，反复进行 Propose → Compare → Diagnose → Revise，产生候选 Harness 版本。</p></div>
+<div class="step-card"><div class="phase">EXECUTION / EVALUATION</div><h3>Agent Execution</h3><p>优化对象：<strong>无</strong>。固定 Executor，按当前 Harness 运行任务；候选续跑验证提供局部执行证据，完整任务验证负责全局验收。</p></div>
+</div></section><section class="page" data-title="Patch Diff：明确修改的作用点与预期行为" id="patch"><div class="eyebrow">03 / PATCH ANALYSIS</div><h2>Patch Diff：明确修改的作用点与预期行为</h2><p class="lead">代码 Diff 告诉系统修改了哪里，却不能单独证明修改有效。必须把“修改意图”与“后续执行差异”建立可核查的联系。</p><figure class="diagram"><svg aria-label="Harness Evolver 架构示意" role="img" viewbox="0 0 1200 270" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mC" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7d91aa"></path></marker><marker id="mCb" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"><path d="M0 0 L9 4.5 L0 9 Z" fill="#315f9c"></path></marker></defs><rect fill="#edf3fc" height="142" rx="9" stroke="#b7cde9" stroke-width="1.2" width="325" x="27" y="58"></rect><text fill="#6482aa" font-size="10.7" font-weight="700" letter-spacing="1" x="42" y="78">INTENTION</text><text fill="#273b55" font-size="18" font-weight="700" text-anchor="middle" x="189.5" y="105">Patch Diff</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="189.5" y="129">修改了哪个 Hook？</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="189.5" y="147">预期改变什么行为？</text><rect fill="#fff" height="142" rx="9" stroke="#cad5e1" stroke-width="1.2" width="325" x="433" y="58"></rect><text fill="#6482aa" font-size="10.7" font-weight="700" letter-spacing="1" x="448" y="78">OBSERVATION</text><text fill="#273b55" font-size="18" font-weight="700" text-anchor="middle" x="595.5" y="105">Execution Evidence</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="595.5" y="129">候选运行是否出现预期行为？</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="595.5" y="147">文件 / 进程 / 工具调用如何变化？</text><rect fill="#edf7f2" height="142" rx="9" stroke="#b9d9c6" stroke-width="1.2" width="333" x="839" y="58"></rect><text fill="#6482aa" font-size="10.7" font-weight="700" letter-spacing="1" x="854" y="78">EVIDENCE</text><text fill="#273b55" font-size="18" font-weight="700" text-anchor="middle" x="1005.5" y="105">Effect Diagnosis</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="1005.5" y="129">目标失败是否修复？有无回归？</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="1005.5" y="147">任务结果是否改善？</text><path d="M352 126 H433" fill="none" marker-end="url(#mC)" stroke="#7d91aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M758 126 H839" fill="none" marker-end="url(#mC)" stroke="#7d91aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><text fill="#536579" font-size="14" font-weight="500" text-anchor="middle" x="605" y="242">Patch Diff 只定义预期作用；Execution Evidence 与验证证据共同支持效果诊断。</text></svg><figcaption>图 3 · Patch 级别的证据链：预期修改 → 实际行为 → 效果判定。仅分析代码差异不能证明修改有效。</figcaption></figure><div class="grid">
+<div><h3>示例：Shell 重试机制的代码修改</h3><pre class="code"><span class="diff-line-minus">- if no_output_for_60s:</span><span class="diff-line-minus">-     restart_process()</span><span class="diff-line-plus">+ if no_output_for_60s and not process_alive():</span><span class="diff-line-plus">+     restart_process()</span></pre></div>
+<div class="card"><h3>Patch Analyzer 应输出的编辑契约</h3><table><tbody><tr><td>Target Hook</td><td>shell_recovery / timeout handler</td></tr><tr><td>修改条件</td><td>无输出超时 + 进程不存活</td></tr><tr><td>预期行为</td><td>减少对正常长时间任务的错误重启</td></tr><tr><td>检查点要求</td><td>在恢复 Hook 首次生效前保存兼容状态</td></tr></tbody></table></div>
+</div><div class="note"><strong>注意：</strong>Patch Analyzer 提取的是代码修改及其预期作用，并不是因果归因结论；只有在候选续跑中观察到可核查的行为变化，才能进一步支持 Mechanism 判断。</div></section><section class="page" data-title="从检查点验证更新后的 Harness" id="fork"><div class="eyebrow">04 / PATCH VALIDATION</div>
+<h2>从检查点验证更新后的 Harness</h2><p class="lead">从原始轨迹中选定 Checkpoint s，先检查更新后的 Harness Hₖ ⊕ p 能继承哪些状态，再继续执行到提交或预算耗尽。</p>
+<div class="stack">
+<div class="step-card"><h3>恢复状态</h3><p>核对工作区、消息与工具调用格式、内部状态和剩余预算，记录采用的恢复方式。</p></div>
+<div class="step-card"><h3>执行更新后的 Harness</h3><p>固定 Executor 和任务协议，记录修改的 Hook 是否实际触发，以及后续工具行为和任务进展。</p></div>
+<div class="step-card"><h3>验证并汇总</h3><p>用独立 Verifier 验收最终产物，保存续跑轨迹、Reward、成本和可追溯的事件引用。</p></div>
+</div>
+<h3>Harness 不兼容时，转为上下文接续</h3>
+<div class="grid">
+<div class="card"><h3>完整恢复</h3><p>环境、消息格式和 Agent 内部状态均兼容时，按检查点恢复，从下一次模型调用继续。能够无损转换的字段先验证转换结果，再载入。</p></div>
+<div class="card blue"><h3>工作区恢复 + 交接上下文</h3><p>工作区可恢复、Agent 内部状态无法完整载入时，恢复文件快照，用更新后的 Harness 初始化新会话，再把原轨迹的任务进度和关键证据作为上下文交给 Agent。Agent 先核对产物和当前故障，再从未完成的步骤继续。</p></div>
+</div>
+<div class="highlight-panel" style="margin:14px 0">
+<div class="phase">HANDOFF CONTEXT</div>
+<h3>给新会话的交接内容</h3>
+<p>任务目标与验收条件、已完成步骤、已修改文件及产物路径、最后一次失败的命令与关键输出、已尝试的方案、建议的下一步和剩余预算。保留源检查点 ID 和原轨迹事件引用，方便 Agent 核对摘要写到的事实。</p>
+<p class="small-note">例如：解释器已写入 <span class="mono">/app/eval.scm</span>；普通算术用例已通过；嵌套自解释仍失败；接下来先用最小嵌套用例复现，再检查输入流传递。</p>
+</div>
+<div class="note"><strong>接续记录：</strong>记录 <span class="mono">resume_mode</span>（完整恢复 / 上下文接续）、源检查点、已恢复范围和缺失状态。上下文接续的结果用于判断新 Harness 能否接手当前状态，单独统计。若关键环境状态也无法恢复，则记录失败并从头验证。</div>
+<div class="note"><strong>判定范围：</strong>这一步回答更新后的 Harness 能否通过预先指定的验证。恢复失败或 Patch 未触发时单列状态；全局验收使用更新后的 Harness 完整跑任务。</div></section><section class="page" data-title="Patch Effect Analyzer：不只看最终 Reward" id="effect"><div class="eyebrow">05 / PATCH EFFECT</div><h2>Patch Effect Analyzer：不只看最终 Reward</h2><p class="lead">先检查实验有效性和 Patch 触发，再识别目标机制是否修复，最后结合终局结果与正常状态回归形成结构化诊断证据。</p><figure class="diagram"><svg aria-label="Harness Evolver 架构示意" role="img" viewbox="0 0 1200 425" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mD" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"><path d="M0 0 L9 4.5 L0 9 Z" fill="#7d91aa"></path></marker><marker id="mDb" markerheight="9" markerwidth="9" orient="auto" refx="8" refy="4.5"><path d="M0 0 L9 4.5 L0 9 Z" fill="#315f9c"></path></marker></defs><rect fill="#edf3fc" height="72" rx="9" stroke="#b7cae3" stroke-width="1.2" width="1116" x="42" y="28"></rect><text fill="#273b55" font-size="19" font-weight="700" text-anchor="middle" x="600.0" y="60">Gate 1｜Validity</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="600.0" y="84">快照可恢复？Patch 与当前状态兼容？恢复状态与验证协议是否匹配？</text><path d="M600 100 V132" fill="none" marker-end="url(#mD)" stroke="#7d91aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#fff" height="72" rx="9" stroke="#cad5e1" stroke-width="1.2" width="1116" x="42" y="132"></rect><text fill="#273b55" font-size="19" font-weight="700" text-anchor="middle" x="600.0" y="164">Gate 2｜Activation + Mechanism</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="600.0" y="188">受影响 Hook 是否执行？是否出现预期行为变化？目标失败是否被修复？</text><path d="M600 204 V236" fill="none" marker-end="url(#mD)" stroke="#7d91aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#edf7f2" height="72" rx="9" stroke="#b6d7c7" stroke-width="1.2" width="1116" x="42" y="236"></rect><text fill="#273b55" font-size="19" font-weight="700" text-anchor="middle" x="600.0" y="268">Gate 3｜Outcome + Regression</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="600.0" y="292">终局成功率、成本与中间行为；正常场景的测试是否通过？</text><path d="M600 308 V338" fill="none" marker-end="url(#mD)" stroke="#7d91aa" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect fill="#fffaf2" height="72" rx="9" stroke="#e3cdb2" stroke-width="1.2" width="625" x="288" y="338"></rect><text fill="#273b55" font-size="18" font-weight="700" text-anchor="middle" x="600.5" y="370">Reflector 形成修订决策</text><text fill="#5e6f82" font-size="12.4" text-anchor="middle" x="600.5" y="394">KEEP / REVISE</text></svg><figcaption>图 4 · 不采用简单加权总分；先确认重放有效，再检查目标机制，最后观察 Outcome 与 Regression。</figcaption></figure><div class="tablewrap"><table><thead><tr><th>维度</th><th>判断问题</th><th>可验证证据</th><th>解释边界</th></tr></thead><tbody>
+<tr><td><strong>Validity</strong></td><td>这次候选验证可靠吗？</td><td>resume_mode、restore_status、state_hash、patch_compatibility、isolation</td><td>无效记录单列</td></tr>
+<tr><td><strong>Activation</strong></td><td>修改逻辑是否真的执行？</td><td>Hook 命中、代码路径、触发计数与事件时间戳</td><td>触发不等于有效</td></tr>
+<tr><td><strong>Mechanism</strong></td><td>是否改变了目标行为？</td><td>异常是否消失、重试次数、进程存活、文件进展</td><td>机制改进不等于终局成功</td></tr>
+<tr><td><strong>Outcome</strong></td><td>候选是否通过终局验收？</td><td>Verifier、成功率、执行时间、Token / 工具成本</td><td>单次 Reward 可能受随机性影响</td></tr>
+<tr><td><strong>Regression</strong></td><td>是否误伤正常行为？</td><td>正常场景测试失败、错误终止、无谓重试</td><td>使用更新后的 Harness 检查正常场景</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>本模块输出什么？</h3><p>输出带事件引用的结构化 <strong>Evidence Profile</strong>：Patch 激活、目标故障、进展变化、奖励和回归。保留原始轨迹引用供 Reflector 检查。</p></div>
+<div class="card"><h3>谁来作最终决定？</h3><p>Effect Analyzer 提供事实与证据质量；<strong>Reflector</strong> 结合当前任务与 Patch 生成 KEEP / REVISE。正式接受 Harness 版本仍需完整任务验证。</p></div>
+</div></section><section class="page" data-title="典型案例：候选 Reward 为 0 时如何定位失败" id="case"><div class="eyebrow">06 / CASE STUDY</div><h2>典型案例：候选 Reward 为 0 时如何定位失败</h2><p class="lead">将“机制有效”与“终局成功”分开记录，避免 Reflector 因最终任务失败而丢弃已经修复的有效逻辑。</p><p class="section-intro">示例中，更新后的 Harness 通过了目标故障复测，但没能通过最终验收。两项结果都记录到诊断证据中。</p>
+<div class="timeline"><strong>更新后的 Harness H ⊕ p</strong><ol><li>检查点记录了 Shell 执行异常。</li><li>续跑时，新的恢复 Hook 被触发。</li><li>目标错误的复测通过，任务进入后续计算阶段。</li><li>后续阶段出现另一项错误，最终 Reward = 0。</li></ol></div>
+<div class="tablewrap"><table><thead><tr><th>判定字段</th><th>记录结果</th><th>含义</th></tr></thead><tbody>
+<tr><td>patch_activated</td><td><span class="signal-good">true</span></td><td>修改路径实际执行</td></tr>
+<tr><td>target_failure_resolved</td><td><span class="signal-good">true</span></td><td>目标重复执行故障消失</td></tr>
+<tr><td>execution_progress</td><td><span class="signal-good">advanced</span></td><td>任务进入后续计算阶段</td></tr>
+<tr><td>task_passed</td><td><span class="signal-neutral">false</span></td><td>该次运行未通过最终验收</td></tr>
+<tr><td>regression_detected</td><td><span class="signal-neutral">unknown</span></td><td>需要在正常状态检验新机制</td></tr>
+<tr><td>diagnosis</td><td><strong>目标复测通过，整体验收失败</strong></td><td>不应直接判定 Patch 全面成功或无效</td></tr>
+</tbody></table></div>
+<div class="grid"><div class="card"><h3>回归用例：正常长时间计算</h3><p>如果修改后的 Harness 提前终止仍在运行的进程，那么 <strong>Regression = true</strong>。此时应保留有价值的恢复逻辑，同时收窄触发条件。</p></div>
+<div class="card blue"><h3>Reflector 输出的 Revision</h3><p>对进程不存活与正常长时间无输出分别处理；补充进程存活、文件进展或其他可靠的活性证据，不再仅依赖固定超时。该建议仍需要进一步执行验证。</p></div></div>
+<h3 style="margin-top:22px">结构化证据样例（示意）</h3>
+<pre class="code">{
+  "replay_valid": true,
+  "patch_activated": true,
+  "target_failure_resolved": true,
+  "expected_behavior_observed": true,
+  "task_passed": false,
+  "regression_detected": null,
+  "evidence_refs": ["tool_event_17", "process_event_22"],
+  "suggested_review": "REVISE"
+}</pre><p class="caption"><span class="mono">suggested_review</span> 是供 Reflector 审阅的建议。该示例用于说明方法。</p></section><section class="page" data-title="架构中每个组件的输入、职责与输出" id="components"><div class="eyebrow">07 / COMPONENTS</div><h2>架构中每个组件的输入、职责与输出</h2><p class="lead">Evolver 决策角色仍只有 Proposer 和 Reflector，二者在同一外循环轮次中共享固定参数 θₘ。Patch 分析、Checkpoint 恢复与候选验证属于 Harness Evolution 的评估基础设施；外循环新增训练/更新步骤。</p><div class="tablewrap"><table><thead><tr><th>组件</th><th>输入</th><th>职责</th><th>输出</th></tr></thead><tbody>
+<tr><td>Proposer <span class="pill">共享 πθₘ</span></td><td>当前 Harness、轨迹、Reflector 指令</td><td>诊断问题并保存关联案例，生成代码修改与预期行为</td><td>故障案例 / Patch / Edit Manifest</td></tr>
+<tr><td>Patch Analyzer</td><td>Harness Diff、Edit Manifest</td><td>映射修改组件、Hook、触发条件、受影响状态</td><td>Patch Descriptor</td></tr>
+<tr><td>Checkpoint Selector</td><td>Patch Descriptor、历史 Checkpoint</td><td>确定与 Patch 兼容的验证起点</td><td>Checkpoint IDs</td></tr>
+<tr><td>Patched Runner</td><td>源状态 s、更新后的 H ⊕ p</td><td>恢复状态并运行更新后的 Harness</td><td>候选轨迹 τ、Reward R</td></tr>
+<tr><td>Patch Effect Analyzer</td><td>Patch Descriptor、轨迹、Verifier、事件</td><td>分层检查 Validity / Activation / Mechanism / Outcome / Regression</td><td>Evidence Profile + 引用</td></tr>
+<tr><td>Reflector <span class="pill">共享 πθₘ</span></td><td>Patch、候选轨迹、Evidence Profile</td><td>决定保留当前 Patch 或提出下一轮修订</td><td>KEEP / REVISE</td></tr>
+<tr><td>Checkpoint / Evidence Store</td><td>状态、轨迹、Diff、验证结果</td><td>提供状态恢复和可审计证据索引</td><td>复用测试案例与迭代记录</td></tr>
+<tr><td>Full-task Validator</td><td>待接受的 Harness 版本</td><td>从任务开始评估全局性能</td><td>全局验收与训练标签</td></tr>
+<tr>
+<td>Evolver Trainer <span class="pill green">Outer Loop</span></td>
+<td>多轮迭代积累的已验证修订样本</td>
+<td>SFT / DPO；可进一步探索 GRPO，更新共享 Proposer–Reflector 参数</td>
+<td>下一轮 Evolver πθₘ₊₁</td>
+</tr></tbody></table></div>
+<div class="note"><strong>模块边界：</strong>Proposer 和 Reflector 在内循环中仅扮演不同决策角色，不代表两个必须独立训练的模型。外层训练使用经过完整任务验证的修订样本，得到新版 Evolver；Executor 权重和独立 Verifier 不随 Harness 搜索更新。</div></section></main>
+<script>
+let current = 0;
+let present = false;
+let frame = 0;
+const pages = [...document.querySelectorAll('.page')];
+const nav = [...document.querySelectorAll('nav a')];
+const topbar = document.querySelector('.topbar');
+
+function selectPage(index) {
+  current = Math.max(0, Math.min(index, pages.length - 1));
+  nav.forEach((link, i) => {
+    link.classList.toggle('active', i === current);
+    if (i === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  document.getElementById('cur').textContent =
+    String(current).padStart(2, '0') + ' / ' + pages[current].dataset.title;
+}
+
+function syncScroll() {
+  if (present || frame) return;
+  frame = requestAnimationFrame(() => {
+    frame = 0;
+    if (present) return;
+    const readingLine = topbar.getBoundingClientRect().bottom + 24;
+    let index = 0;
+    for (let i = 1; i < pages.length; i++) {
+      if (pages[i].getBoundingClientRect().top > readingLine) break;
+      index = i;
+    }
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) {
+      index = pages.length - 1;
+    }
+    if (index !== current) selectPage(index);
+  });
+}
+
+function activate(index) {
+  selectPage(index);
+  if (present) {
+    pages.forEach((page, i) => page.classList.toggle('show', i === current));
+    window.scrollTo({top: 0, behavior: 'instant'});
+  } else {
+    pages[current].scrollIntoView({behavior: 'smooth'});
+  }
+}
+
+function move(delta) { activate(current + delta); }
+function togglePresentation() {
+  present = !present;
+  document.body.classList.toggle('present', present);
+  document.getElementById('pres').textContent = present ? '退出演示' : '演示模式';
+  activate(current);
+}
+
+document.addEventListener('keydown', event => {
+  if (['ArrowRight', 'PageDown', 'ArrowLeft', 'PageUp'].includes(event.key)) {
+    event.preventDefault();
+    move(['ArrowRight', 'PageDown'].includes(event.key) ? 1 : -1);
+  }
+});
+nav.forEach((link, i) => link.addEventListener('click', event => {
+  if (present) {
+    event.preventDefault();
+    activate(i);
+  }
+}));
+window.addEventListener('scroll', syncScroll, {passive: true});
+window.addEventListener('resize', syncScroll);
+window.addEventListener('load', syncScroll);
+selectPage(Math.max(0, pages.findIndex(page => '#' + page.id === location.hash)));
+syncScroll();
+</script></body></html>
