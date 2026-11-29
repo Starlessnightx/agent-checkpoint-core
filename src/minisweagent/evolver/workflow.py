@@ -123,7 +123,8 @@ def ask_evolver(prompt: str, evidence: dict, *, endpoint: dict | None = None,
         raise ValueError(f"{role} returned invalid structured output after three calls")
     if format_attempts:
         last_error = next(row["format_error"] for row in reversed(audit) if "format_error" in row)
-        conversation = messages(prompt, evidence | {"format_repair": last_error})
+        conversation = messages(prompt, evidence | {"format_repair": last_error,
+                                                   "previous_response": audit[-1].get("raw_response", "")})
     for attempt in range(format_attempts, 3):
         data = dict(model=endpoint["model"], messages=conversation,
                     response_format={"type": "json_object"}, temperature=0)
@@ -178,12 +179,14 @@ def ask_evolver(prompt: str, evidence: dict, *, endpoint: dict | None = None,
             if redact(parsed) != parsed:
                 raise ValueError("Validated model output contains credential material")
         except (ValueError, TypeError, KeyError) as error:
-            row["format_error"] = redact({"type": type(error).__name__, "detail": str(error)[:1200]})
+            row["format_error"] = redact({"type": type(error).__name__, "detail": str(error)[:4000],
+                                         "instruction": "Correct the previous response using this error and the supplied output contract. Return the complete corrected object."})
             if on_audit:
                 on_audit()
             if attempt == 2:
                 raise ValueError(f"{role} returned invalid structured output after three calls") from None
-            conversation = messages(prompt, evidence | {"format_repair": row["format_error"]})
+            conversation = messages(prompt, evidence | {"format_repair": row["format_error"],
+                                                       "previous_response": redact(raw)})
             continue
         row["parsed_response"] = redact(parsed)
         if on_audit:

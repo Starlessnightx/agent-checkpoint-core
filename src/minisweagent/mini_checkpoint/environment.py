@@ -51,7 +51,7 @@ class DockerIO:
     def inspect(self) -> dict:
         return json.loads(self.call('inspect', self.env.container_id))[0]
 
-    def validate(self) -> dict:
+    def validate(self, *, require_quiescence: bool = True) -> dict:
         info = self.inspect()
         if info['Mounts']:
             raise ValueError('Mounted filesystems are unsupported')
@@ -59,9 +59,10 @@ class DockerIO:
             raise ValueError('Container is not running normally')
         if info['Config'].get('Entrypoint') or info['Config'].get('Cmd') != ['sleep', self.env.config.container_timeout]:
             raise ValueError('Only a plain sleep management process is supported')
-        lines = self.call('top', self.env.container_id, '-eo', 'pid,ppid,args').strip().splitlines()[1:]
-        if len(lines) != 1 or int(lines[0].split()[0]) != info['State']['Pid']:
-            raise QuiescenceError('Task processes are still running; checkpoint refused')
+        if require_quiescence:
+            lines = self.call('top', self.env.container_id, '-eo', 'pid,ppid,args').strip().splitlines()[1:]
+            if len(lines) != 1 or int(lines[0].split()[0]) != info['State']['Pid']:
+                raise QuiescenceError('Task processes are still running; checkpoint refused')
         allowed = 'core fd full mqueue null ptmx pts random shm stderr stdin stdout tty urandom zero console'.split()
         exclusions = ' '.join('! -name ' + name for name in allowed)
         self.call('exec', self.env.container_id, 'sh', '-c', 'test -z "$(find /dev/shm -mindepth 1 -print -quit)" && test -z "$(find /dev -mindepth 1 -maxdepth 1 ' + exclusions + ' -print -quit)"')

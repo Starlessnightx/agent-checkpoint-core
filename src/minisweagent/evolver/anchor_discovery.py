@@ -9,8 +9,8 @@ from minisweagent.evolver.trajectory import parse
 
 ANCHOR_INSTRUCTIONS = """Type A / discover_anchors. Return {"anchors": [...]}. Each item needs
 observation_step_ids, intervention_step_id, behavior_summary, mechanism_hypothesis, target_component,
-improvement_goal (success, cost, latency, robustness, generalization), expected_effect, evidence_refs
-and confidence (low, medium, high). Cite only supplied events. Intervention must be at or before
+improvement_goal (success, cost, latency, robustness, generalization), expected_effect
+and confidence (low, medium, high). Select step numbers from the supplied events. Omit evidence_refs; the runner derives them. Intervention must be at or before
 the earliest observation. Include inefficiencies in successful tasks. An empty list is valid."""
 
 
@@ -22,7 +22,11 @@ def trajectory_evidence(trajectory: Path, task_id: str) -> tuple[str, list[dict]
              event_ref=f"{task_id}:event-{step['step_id']}",
              commands=[call["command"][:400] for call in step["tool_calls"][:4]],
              observations=[{"returncode": obs["returncode"], "excerpt": obs["text"][:500],
-                            "raw_length": obs["raw_length"]} for obs in step["observations"][:3]],
+                            "raw_length": obs["raw_length"],
+                            "raw_output": obs["raw_output"][:2000] if isinstance(obs["raw_output"], str) else None,
+                            "raw_output_available": isinstance(obs["raw_output"], str),
+                            "raw_output_length": len(obs["raw_output"]) if isinstance(obs["raw_output"], str) else None,
+                            "agent_visible_output": obs["agent_visible_output"][:2000]} for obs in step["observations"][:3]],
              reads=step["read_paths"][:12], writes=step["write_paths"][:12], errors=step["error_tags"])
         for step in steps
     ]
@@ -40,15 +44,17 @@ def validate_anchors(raw: dict, *, task_id: str, trajectory_hash: str, version: 
         intervention = item["intervention_step_id"]
         if not observations or not set(observations) <= index.keys() or intervention not in index:
             raise ValueError("Anchor cites an unknown execution step")
-        expected = {index[step] for step in observations}
-        if intervention > min(observations) or set(item["evidence_refs"]) != expected:
-            raise ValueError("Anchor citations or intervention chronology are invalid")
+        expected = sorted({index[step] for step in observations})
+        if intervention > min(observations):
+            raise ValueError("Intervention must be at or before the earliest observation step")
+        if "evidence_refs" in item and set(item["evidence_refs"]) != set(expected):
+            raise ValueError("Supplied event references do not match the observation steps; omit evidence_refs")
         identity = hashlib.sha256(repr((task_id, trajectory_hash, intervention,
                                         tuple(sorted(set(observations))), item["target_component"],
                                         item["mechanism_hypothesis"])).encode()).hexdigest()
         anchor = BehaviorAnchor.model_validate(item | dict(
             anchor_id=identity, task_id=task_id, trajectory_hash=trajectory_hash, source_harness_id=version,
-            discovery_mode=mode, task_outcome=outcome,
+            discovery_mode=mode, task_outcome=outcome, evidence_refs=expected,
         ))
         anchors.append(anchor)
     return list({anchor.anchor_id: anchor for anchor in anchors}.values())

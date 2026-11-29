@@ -19,7 +19,8 @@ class CheckpointHarborAgent(BaseAgent):
                  artifact_paths: list[str], quota_bytes: int,
                  intervention: str | None = None, tail_policy: str = 'reject',
                  task_name: str = 'Harbor task', handoff: dict | None = None, worker_source: str | None = None,
-                 worker_launcher: list[str] | None = None, worker_source_sha256: str | None = None, **kwargs):
+                 worker_launcher: list[str] | None = None, worker_source_sha256: str | None = None,
+                 harbor_image: str | None = None, **kwargs):
         super().__init__(logs_dir=logs_dir, **kwargs)
         self.worker_source = worker_source
         self.worker_source_sha256 = worker_source_sha256
@@ -28,7 +29,7 @@ class CheckpointHarborAgent(BaseAgent):
                             mode='verify' if verify_only else 'execute', every=every,
                             task_digest=task_digest, verifier_digest=verifier_digest,
                             artifact_paths=artifact_paths, quota_bytes=quota_bytes,
-                            intervention=intervention, tail_policy=tail_policy, task_name=task_name, handoff=handoff)
+                            intervention=intervention, tail_policy=tail_policy, task_name=task_name, handoff=handoff, harbor_image=harbor_image)
 
     @staticmethod
     def name() -> str:

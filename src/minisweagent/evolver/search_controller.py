@@ -13,12 +13,14 @@ from minisweagent.evolver.analysis import read, save
 from minisweagent.evolver.anchor_discovery import discover, trajectory_evidence
 from minisweagent.evolver.anchor_grouping import build_job, group_anchors
 from minisweagent.evolver.candidate_repair import prepare_candidate, search_launcher, validate
+from minisweagent.agents.default import AgentConfig
+from minisweagent.environments.docker import DockerEnvironmentConfig
 from minisweagent.evolver.dag_merger import MergeConflict, merge, retained_benefits
 from minisweagent.evolver.full_epoch import refresh, validate_suite
 from minisweagent.evolver.group_evaluator import SearchEvaluator, run_group
 from minisweagent.evolver.harness_dag import HarnessDAG, identity
 from minisweagent.evolver.prompts import PROPOSE_A, PROPOSE_B, REFLECT
-from minisweagent.evolver.schemas import CheckpointGroup, FailureRecord, GroupEvaluation, ProposalJob, Reflection, SearchState
+from minisweagent.evolver.schemas import CheckpointGroup, FailureRecord, GroupEvaluation, ProposalJob, Reflection, SearchState, Proposal
 from minisweagent.evolver.search_model import ModelBudget, SearchModel, redact
 from minisweagent.evolver.source_patch import fingerprint, read_sources, source_context
 from minisweagent.evolver.workflow import ModelTransportError, model_endpoint, validated_endpoint
@@ -414,10 +416,20 @@ class SearchController:
                     from minisweagent.evolver.trajectory import event_windows
                     centers = [case.intervention_step_id] if case.intervention_step_id is not None else []
                     windows.append({"case_id": case.case_id, "task_id": case.task_id, "role": case.role,
-                                    "events": event_windows(events, centers, limit=5)})
+                                    "events": event_windows(events, centers, limit=15)})
                 payload = {
                     "job": job.model_dump(mode="json"), "group": group.model_dump(mode="json"),
                     "parent": source_context(Path(parent.source_ref)),
+                    "task_instructions": {case.task_id: (Path(case.task_path) / "instruction.md").read_text() for case in group.cases},
+                    "output_contract": Proposal.model_json_schema(),
+                    "effective_agent_config": AgentConfig(**read(Path(parent.config_ref)).get("agent", {})).model_dump(mode="json"),
+                    "effective_environment_config": DockerEnvironmentConfig(**read(Path(parent.config_ref)).get("environment", {})).model_dump(mode="json"),
+                    "observation_fields": {
+                        "raw_output": "Original tool stdout/stderr. Null means unavailable; empty string means known empty output.",
+                        "agent_visible_output": "Message shown to the Executor, including formatting tags and appended reminders.",
+                        "trigger_matches": "observation_template trigger uses substring matching against raw_output, before formatting.",
+                        "excerpt_limit": 2000,
+                    },
                     "parent_config": read(Path(parent.config_ref)), "reflection": reflection, "previous_patch": previous,
                     "case_evidence": windows,
                     "previous_evidence": {
@@ -430,34 +442,37 @@ class SearchController:
                     previous_index = previous_profile["evidence_index"]
                     payload["revision_evidence"] = {ref: previous_index[ref] for ref in reflection["evidence_refs"]
                                                     if ref in previous_index}
+                source_available = bool(search_launcher())
+                if not source_available:
+                    prompt += (" No isolated source worker is configured. Propose only an observation_template "
+                               "or timeout_recovery configuration change. Return an empty object if neither applies.")
+
+                def validate_patch(value: dict) -> dict:
+                    if not source_available and value.get("hook") == "source_patch":
+                        raise ValueError("Source execution is unavailable; choose a configuration hook or return {}")
+                    return validate(value)
+
                 def validate_proposal(value):
                     if "inspect_files" in value:
                         files = value["inspect_files"]
                         read_sources(files, Path(parent.source_ref))
                         return {"inspect_files": files}
-                    return validate(value)
+                    if reflection and not value:
+                        raise ValueError("REVISE requires an implemented change. Return a corrected patch or "
+                                         "inspect_files to read missing source; an empty proposal cannot fulfill REVISE.")
+                    return validate_patch(value)
                 role = "proposer_b" if reflection else "proposer_a"
-                proposal = call("proposal", role, prompt, payload, validate_proposal)
+                proposal = {}
+                for inspection in range(config.get("max_source_inspections", 3) + 1):
+                    proposal = call("proposal" if inspection == 0 else f"proposal:inspect:{inspection}",
+                                    role, prompt, payload, validate_proposal)
+                    if "inspect_files" not in proposal:
+                        break
+                    requested = payload.setdefault("requested_source", {})
+                    requested.update(read_sources(proposal["inspect_files"], Path(parent.source_ref)))
                 if "inspect_files" in proposal:
-                    payload["requested_source"] = read_sources(proposal["inspect_files"], Path(parent.source_ref))
-                    try:
-                        proposal = call("proposal_with_source", role, prompt, payload, validate)
-                    except ModelTransportError as exc:
-                        self.failure(FailureRecord(kind="SOURCE_PROPOSAL_TRANSPORT_ERROR", operation=key,
-                                                   attempt=1, detail=str(exc)))
-                        compact = {name: value for name, value in payload.items()
-                                   if name not in {"parent", "requested_source"}}
-                        def validate_structured(value: dict) -> dict:
-                            if value and value.get("hook", "observation_template") not in {
-                                "observation_template", "timeout_recovery"
-                            }:
-                                raise ValueError("This fallback requires a structured configuration hook")
-                            return validate(value)
-                        proposal = call("proposal_from_evidence", role, prompt +
-                                        " Source inspection is temporarily unavailable. Use the supplied execution evidence "
-                                        "and configuration to propose an observation_template or timeout_recovery change. "
-                                        "Return an empty JSON object if neither is justified.",
-                                        compact, validate_structured)
+                    save(outcome, {"status": "inspection_budget_exhausted"})
+                    return True
                 prepared = prepare_candidate(self.dag, parent, proposal, directory, call,
                                              kind="revision" if reflection else "proposal",
                                              repair_limit=config.get("max_patch_repairs", 2), record=self.failure)

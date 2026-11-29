@@ -91,6 +91,9 @@ async def run_trial(*, task: Path, store: Path, output: Path, config: Path | Non
                    every=every, intervention=intervention, tail_policy=tail_policy, handoff=handoff)
     if worker_source:
         options.update(worker_source=str(worker_source.resolve()), worker_launcher=worker_launcher or [], worker_source_sha256=worker_source_sha256)
+    if checkpoint and worker_source:
+        base_id = repo.get_checkpoint(checkpoint)["base_id"]
+        options["harbor_image"] = repo.base(base_id)["contract"]["image_id"]
     options.update(artifact_paths=paths, quota_bytes=quota, task_name=task.name)
     cfg = TrialConfig.model_validate({'task': {'path': str(task)}, 'trials_dir': str(output.parent),
         'trial_name': output.name, 'agent': {'import_path': 'minisweagent.mini_checkpoint.harbor_agent:CheckpointHarborAgent', 'kwargs': options},

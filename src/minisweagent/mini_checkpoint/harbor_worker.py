@@ -22,7 +22,7 @@ from minisweagent.mini_checkpoint.tree_storage import SegmentPack
 
 def export_artifacts(env: DockerEnvironment, output: Path, paths: list[str]) -> None:
     docker = DockerIO(env)
-    docker.validate()
+    docker.validate(require_quiescence=False)
     for value in artifact_paths(paths):
         source = value.rstrip('/')
         docker.call('exec', env.container_id, 'sh', '-c', 'test -e "$1" && test "$(readlink -f -- "$1")" = "$1"', 'artifact', source)

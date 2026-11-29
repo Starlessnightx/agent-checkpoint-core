@@ -92,6 +92,8 @@ def parse(raw: dict) -> tuple[list[dict], list[dict]]:
                 warnings.append(dict(message_index=index, call_id=call_id, warning="unknown_returncode"))
             step["observations"].append(dict(call_id=call_id, returncode=code, text=raw_text,
                                             summary=raw_text[:1800], message_index=index, raw_length=len(raw_text),
+                                            raw_output=(message.get("extra") or {}).get("raw_output"),
+                                            agent_visible_output=raw_text,
                                             timeout_recovery=(message.get("extra") or {}).get("timeout_recovery"),
                                             media=[item for item in message["content"]
                                                    if isinstance(item, dict) and item.get("type") not in (None, "text")]

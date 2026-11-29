@@ -25,6 +25,19 @@ def search_launcher() -> list[str]:
 def validate(value: dict) -> dict:
     if not value:
         return {}
+    value = dict(value)
+    for field in ("target_hook", "target", "hook"):
+        nested = value.get(field)
+        if isinstance(nested, dict):
+            if field != "hook" and not nested.get("hook"):
+                raise ValueError(f"{field}.hook is required; use a top-level hook string")
+            value.pop(field)
+            for key, item in nested.items():
+                if key in value and value[key] != item:
+                    raise ValueError(f"Conflicting top-level and nested values for {key}")
+                value[key] = item
+    if "hook" not in value:
+        raise ValueError("Missing top-level hook; choose observation_template, timeout_recovery or source_patch")
     candidate = Proposal.model_validate(value).model_dump(mode="json", exclude_none=True)
     describe(candidate)
     if "target_behaviors" in value:
@@ -82,10 +95,23 @@ def prepare_candidate(dag: HarnessDAG, parent, proposed: dict, directory: Path, 
             return node, descriptor, impact, proposed
         except (ValueError, SyntaxError, ImportError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             failure = {SyntaxError: "SYNTAX_ERROR", ImportError: "IMPORT_ERROR"}.get(type(exc), "PATCH_APPLY_ERROR")
-            record(FailureRecord(kind=failure, operation=str(directory), attempt=attempt + 1, detail=str(exc)[:1400]))
+            detail = str(exc)
+            if isinstance(exc, subprocess.CalledProcessError):
+                for stream in (exc.stdout, exc.stderr):
+                    if stream:
+                        detail += "\n" + (stream.decode(errors="replace") if isinstance(stream, bytes) else stream)
+            record(FailureRecord(kind=failure, operation=str(directory), attempt=attempt + 1, detail=detail[:4000]))
             if attempt == repair_limit:
                 return None
+            def validate_repair(value: dict) -> dict:
+                if not value:
+                    raise ValueError("The failed patch requires repair. Return a complete replacement patch.")
+                return validate(value)
+
             proposed = call(f"repair:{attempt}", "proposer_b", PROPOSE_B +
-                            " Technical repair only. Apply against the same supplied actual parent.",
-                            {"parent": source_context(base), "failure": str(exc)[:1400], "proposal": proposed}, validate)
+                            " Technical repair only. Apply against the same supplied actual parent. "
+                            "All source changes must be under src/minisweagent. Describe suggested tests without "
+                            "adding files outside that directory.",
+                            {"parent": source_context(base), "failure": detail[:4000], "proposal": proposed,
+                             "output_contract": Proposal.model_json_schema()}, validate_repair)
     return None

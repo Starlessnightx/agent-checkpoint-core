@@ -3,6 +3,7 @@
 import json
 import os
 import re
+import signal
 import stat
 import subprocess
 import sys
@@ -35,6 +36,28 @@ def verify_worker_output(work: Path, store: Path) -> None:
         regular(artifacts, directory=True)
         for path in artifacts.rglob("*"):
             regular(path, directory=True)
+
+
+def transfer_image(docker: list[str], image_id: str) -> None:
+    if not re.fullmatch(r"sha256:[0-9a-f]{64}", image_id):
+        raise ValueError("Expected a pinned Harbor image ID")
+    probe = subprocess.run([*docker, "image", "inspect", image_id], capture_output=True, timeout=30)
+    if probe.returncode == 0:
+        return
+    tag = "mini-checkpoint-base:" + image_id.removeprefix("sha256:")
+    actual = subprocess.check_output(["docker", "image", "inspect", "--format", "{{.Id}}", tag],
+                                     text=True, timeout=30).strip()
+    if actual != image_id:
+        raise ValueError("Retained Harbor image tag does not match the pinned ID")
+    with subprocess.Popen(["docker", "image", "save", tag], stdout=subprocess.PIPE) as export:
+        try:
+            subprocess.run([*docker, "image", "load"], stdin=export.stdout, check=True, timeout=900)
+            if export.wait(timeout=30):
+                raise RuntimeError("Could not export pinned Harbor image")
+        finally:
+            if export.poll() is None:
+                export.kill()
+    subprocess.run([*docker, "image", "inspect", image_id], stdout=subprocess.DEVNULL, check=True, timeout=30)
 
 
 def launch(args: list[str]) -> int:
@@ -85,15 +108,19 @@ def launch(args: list[str]) -> int:
         if request.get("config"):
             options += ["--mount", bind(Path(request["config"]), True)]
         # The socket belongs to the disposable VM, never the trusted Harbor host.
-        options += ["--mount", "type=bind,src=/var/run/docker.sock,dst=/var/run/docker.sock"]
+        socket = os.getenv("MINI_EVOLVER_ISOLATED_DOCKER_SOCKET", "/var/run/docker.sock")
+        if not Path(socket).is_absolute() or "," in socket:
+            raise ValueError("Expected an absolute candidate Docker socket path")
+        options += ["--mount", f"type=bind,src={socket},dst=/var/run/docker.sock"]
         allowed = os.getenv("MINI_EVOLVER_ISOLATED_EXECUTOR_ENV", "").split()
         if set(allowed) & {"MINI_EVOLVER_API_KEY", "GH_TOKEN", "GITHUB_TOKEN", "SSH_AUTH_SOCK"}:
             raise ValueError("Evolver and host credentials may not enter a candidate worker")
         for key in allowed:
             options += ["-e", key]
+        transfer_image(docker, request["harbor_image"])
     try:
         code = subprocess.run([*docker, "run", *options, image, "python", *command],
-                              timeout=600 if worker else 60, check=False).returncode
+                              timeout=None if worker else 60, check=False).returncode
     finally:
         try:
             subprocess.run([*docker, "rm", "-f", name], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -110,4 +137,8 @@ def launch(args: list[str]) -> int:
     return code
 
 if __name__ == "__main__":
+    def terminate(*_):
+        raise SystemExit(143)
+
+    signal.signal(signal.SIGTERM, terminate)
     raise SystemExit(launch(sys.argv[1:]))
