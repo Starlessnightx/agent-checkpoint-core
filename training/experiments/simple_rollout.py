@@ -31,6 +31,7 @@ def main():
     sys.path.insert(0, str(version_root / "agent-framework" / "src"))
 
     from minisweagent.mini_checkpoint.repository import Repository
+    from minisweagent.mini_checkpoint.storage import digest
     from minisweagent.models import get_model
     from minisweagent.config import get_config_from_spec
     from minisweagent.mini_checkpoint.tree_coordinator import TreeCoordinator
@@ -65,6 +66,10 @@ def main():
         base = os.environ["BINGXING_URL"].rstrip("/").removesuffix("/chat/completions")
         kwargs = dict(model.config.model_kwargs) if model.config.model_kwargs else {}
         kwargs["api_base"] = base
+        kwargs["api_key"] = os.environ["BINGXING_TOKEN"]
+        # Disable thinking for reasoning models (e.g. deepseek-v4.1-flash) so
+        # litellm gets content directly instead of None with reasoning.
+        kwargs.setdefault("extra_body", {})["chat_template_kwargs"] = {"enable_thinking": False}
         model.config.model_kwargs = kwargs
 
     agent_config = state["config"]["agent"]
@@ -85,15 +90,22 @@ def main():
     agent = None
 
     try:
-        # Use the SAME revision as source (no revision change → no intervention
-        # required). The agent-framework patch is active via PYTHONPATH, and the
-        # model endpoint override is on the live object. This bypasses the
-        # intervention/revision verification that causes Conflict on stale records.
+        # Fork a NEW branch from the source checkpoint (clean, no stale runs),
+        # then start a run with the SAME revision (no intervention needed).
+        # The agent-framework patch is active via PYTHONPATH, model endpoint
+        # override is on the live object.
         source_revision_id = repo.get_checkpoint(source_checkpoint)["revision_id"]
+        task_id = baseline.get("checkpoint_task_id", head_record["task_id"])
+        attempt_name = args.version + "-" + str(int(time.time()))
+        # Create a minimal batch (required by fork), then fork a clean branch.
+        spec = {"source": source_checkpoint, "baseline_revision_id": source_revision_id,
+                "candidate_revision_id": source_revision_id}
+        batch_id = repo.create_batch(attempt_name, spec)
+        branch_id = repo.fork(source_checkpoint, attempt_name, batch_id, task_id)
         run = repo.start_run(
-            head_record["branch_id"],
+            branch_id,
             source_revision_id,
-            "simple-rollout-" + str(int(time.time())),
+            digest(state["config"]),
             intervention_id=None,
             tail_policy="discard-in-isolated-clone",
         )
