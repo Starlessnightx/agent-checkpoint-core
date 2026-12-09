@@ -80,11 +80,6 @@ def main():
     state = repo.load_agent(source_checkpoint)
     model_config = state["config"]["model"]["config"]
     model = get_model(config=model_config)
-    # Override the model endpoint on the live model object (NOT on model_config)
-    # so the revision/intervention layer records the original config unchanged
-    # and the replayed agent still uses the active LLM API.
-    if os.environ.get("BINGXING_MODEL") or os.environ.get("BINGXING_URL"):
-        _override_model_endpoint(model)
     agent_config = state["config"]["agent"]
     environment_config = state["config"]["environment"] | {"image": plan["base_contract"]["image_id"]}
     trajectory = version_root / "run" / "trajectory.json"
@@ -106,6 +101,11 @@ def main():
         source_revision_id, target_revision_id, changes,
         "Apply the isolated Evolver Agent source patch while retaining the original checkpoint framework.",
     )
+    # Override the model endpoint on the live object AFTER intervention is
+    # recorded, so the revision/intervention layer sees the original config
+    # but the replayed agent calls the active LLM endpoint.
+    if os.environ.get("BINGXING_MODEL") or os.environ.get("BINGXING_URL"):
+        _override_model_endpoint(model)
 
     task_row = repo._one("tasks", baseline["checkpoint_task_id"])
     spec = batch_spec(
