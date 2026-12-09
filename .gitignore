@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+.venv/
+*.log
+*.lock
+deliverable/
+tasks/
+data/
+logs/
+repair-runs/
+checkpoints/
+smoke-checkpoint*
+_237_code.tgz

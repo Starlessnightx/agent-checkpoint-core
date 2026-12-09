@@ -1,0 +1,168 @@
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import time
+from pathlib import Path
+
+from agent_repair_grpo.experiment_tree import TaskArtifactTree
+from minisweagent.mini_checkpoint.repository import Repository
+from minisweagent.mini_checkpoint.storage import digest
+from minisweagent.mini_checkpoint.tree_coordinator import TreeCoordinator
+from minisweagent.mini_checkpoint.agent_adapter import revision
+from minisweagent.mini_checkpoint.tree_cli import configured, revision_manifest, batch_spec
+from minisweagent.config import get_config_from_spec
+from minisweagent.models import get_model
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--instance", required=True)
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--framework-source", type=Path, required=True)
+    parser.add_argument("--source-step", type=int, default=7)
+    args = parser.parse_args()
+
+    rows = [json.loads(line) for line in args.dataset.read_text().splitlines() if line.strip()]
+    row = next(item for item in rows if item["instance_id"] == args.instance)
+    os.environ["OPENAI_API_KEY"] = os.environ["BINGXING_TOKEN"]
+    task_root = args.root / "tasks" / args.instance
+    version_root = task_root / "repairs" / args.version
+    strategy = json.loads((version_root / "strategy.json").read_text())
+    if strategy.get("generation_status") not in {"evolver_reflector_revision", "evolver_proposer"}:
+        raise ValueError("Repair version is not an accepted Evolver proposal")
+    candidate_source = version_root / "agent-framework"
+    package_file = candidate_source / "src/minisweagent/agents/default.py"
+    compile(package_file.read_text(), str(package_file), "exec")
+
+    baseline = json.loads((task_root / "baseline" / "run-summary.json").read_text())
+    repo = Repository(task_root / "checkpoints")
+    head_record = repo.get_checkpoint(baseline["checkpoint_head"])
+    baseline.setdefault("checkpoint_branch_id", head_record["branch_id"])
+    baseline.setdefault("checkpoint_task_id", head_record["task_id"])
+    try:
+        source = repo.find_step(baseline["checkpoint_branch_id"], before_step=args.source_step)
+    except ValueError:
+        preceding = [c for c in repo.ancestors(baseline["checkpoint_head"], limit=10000)
+                     if c["decision_cursor"] < args.source_step and c["boundary_kind"] in ("initial", "after_step")]
+        if not preceding:
+            raise ValueError("No checkpoint precedes the requested suspicious node")
+        source = max(preceding, key=lambda c: c["decision_cursor"])
+    source_checkpoint = source["id"]
+    plan = repo.resolve_restore_plan(source_checkpoint, verify=True)
+    state = repo.load_agent(source_checkpoint)
+    model_config = state["config"]["model"]["config"]
+    model = get_model(config=model_config)
+    agent_config = state["config"]["agent"]
+    environment_config = state["config"]["environment"] | {"image": plan["base_contract"]["image_id"]}
+    trajectory = version_root / "run" / "trajectory.json"
+    agent_overrides = {"output_path": trajectory, "step_limit": 100}
+    agent_config = agent_config | agent_overrides
+    effective = configured(model, agent_config, environment_config)
+
+    target_revision = revision_manifest(effective)
+    target_revision_id = repo.create_revision(target_revision)
+    source_revision_id = repo.get_checkpoint(source_checkpoint)["revision_id"]
+    target_runtime_revision = revision()
+    changes = Repository.differences(
+        {"config": state["config"], "revision": state["revision"]},
+        {"config": effective, "revision": target_runtime_revision},
+    )
+    if not changes:
+        raise ValueError("Candidate source revision is identical to the checkpoint")
+    intervention_id = repo.create_intervention(
+        source_revision_id, target_revision_id, changes,
+        "Apply the isolated Evolver Agent source patch while retaining the original checkpoint framework.",
+    )
+
+    task_row = repo._one("tasks", baseline["checkpoint_task_id"])
+    spec = batch_spec(
+        baseline["checkpoint_task_id"], target_revision_id, effective,
+        source=source_checkpoint,
+        verifier=hashlib.sha256(json.dumps(
+            {k: row.get(k) for k in ("FAIL_TO_PASS", "PASS_TO_PASS")}, sort_keys=True
+        ).encode()).hexdigest(),
+        intervention=intervention_id,
+    )
+    spec["baseline_revision_id"] = source_revision_id
+    spec["candidate_revision_id"] = target_revision_id
+    attempt_name = args.version + "-" + str(int(time.time()))
+    batch_id = repo.create_batch(attempt_name, spec)
+    branch_id = repo.fork(source_checkpoint, attempt_name, batch_id, baseline["checkpoint_task_id"])
+    run = repo.start_run(
+        branch_id, target_revision_id, digest(effective),
+        intervention_id=intervention_id, tail_policy="discard-in-isolated-clone",
+    )
+
+    trajectory = version_root / "run" / "trajectory.json"
+    agent_overrides = {"output_path": trajectory, "step_limit": 100}
+    coordinator = TreeCoordinator(repo, run, every=1)
+    agent = None
+    status = "failed"
+    result = {}
+    error = None
+    started = time.time()
+    try:
+        agent = coordinator.restore_agent(model, agent_overrides=agent_overrides)
+        result = agent.continue_run()
+        agent.save(trajectory)
+        status = result.get("exit_status") or "completed"
+    except Exception as exc:
+        error = {"type": type(exc).__name__, "message": str(exc)}
+        status = type(exc).__name__
+    finally:
+        patch_result = None
+        if agent is not None:
+            agent.save(trajectory)
+            patch_result = subprocess.run(
+                [agent.env.config.executable, "exec", agent.env.container_id, "bash", "-lc", "git diff --binary"],
+                capture_output=True, timeout=90,
+            )
+            patch_path = version_root / "run" / "patch.diff"
+            if patch_result.returncode == 0:
+                patch_path.write_bytes(patch_result.stdout)
+            else:
+                error = error or {"type": "PatchExportError", "message": patch_result.stderr.decode(errors="replace")[-2000:]}
+        try:
+            coordinator.close("failed" if error else "completed", {"source_checkpoint_id": source_checkpoint, "agent_exit_status": status})
+        except Exception as exc:
+            error = error or {"type": "CheckpointCloseError", "message": str(exc)}
+            status = "CheckpointCloseError"
+
+    head = coordinator.parent
+    checkpoint_count = len(repo.ancestors(head)) if head else 0
+    verified = bool(repo.resolve_restore_plan(head, verify=True)["verified"]) if head else False
+    summary = {
+        "instance_id": args.instance,
+        "version": args.version,
+        "status": status,
+        "error": error,
+        "source_step_id": args.source_step,
+        "source_checkpoint_id": source_checkpoint,
+        "source_checkpoint_decision_cursor": source["decision_cursor"],
+        "trajectory": str(trajectory),
+        "patch": str(version_root / "run" / "patch.diff"),
+        "checkpoint_store": str(task_root / "checkpoints"),
+        "checkpoint_branch_id": branch_id,
+        "checkpoint_run_id": run["id"],
+        "checkpoint_head": head,
+        "checkpoint_count": checkpoint_count,
+        "checkpoint_verified": verified,
+        "captures": coordinator.events,
+        "continuation_calls": (agent.n_calls - state["n_calls"]) if agent else 0,
+        "result": {"exit_status": result.get("exit_status"), "submission_chars": len(result.get("submission", ""))},
+        "elapsed_seconds": round(time.time() - started, 3),
+    }
+    attempt_dir = version_root / "run" / "attempts"
+    attempt_dir.mkdir(parents=True, exist_ok=True)
+    (attempt_dir / (run["id"] + ".json")).write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+    (version_root / "run" / "run-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
+    TaskArtifactTree(args.root, args.instance, args.framework_source).verify_checkpoint_framework(args.version)
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
