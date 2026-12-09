@@ -16,6 +16,22 @@ from minisweagent.config import get_config_from_spec
 from minisweagent.models import get_model
 
 
+def _override_model_endpoint(model) -> None:
+    """Override the model_name and api_base on a live model object so it calls
+    the active LLM endpoint, without changing the config that flows into the
+    revision/intervention layer (which would trigger a Conflict)."""
+    if os.environ.get("BINGXING_MODEL"):
+        name = os.environ["BINGXING_MODEL"]
+        if "/" not in name:
+            name = "openai/" + name
+        model.config.model_name = name
+    if os.environ.get("BINGXING_URL"):
+        base = os.environ["BINGXING_URL"].rstrip("/").removesuffix("/chat/completions")
+        kwargs = dict(model.config.model_kwargs) if model.config.model_kwargs else {}
+        kwargs["api_base"] = base
+        model.config.model_kwargs = kwargs
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, required=True)
@@ -63,17 +79,12 @@ def main():
     plan = repo.resolve_restore_plan(source_checkpoint, verify=True)
     state = repo.load_agent(source_checkpoint)
     model_config = state["config"]["model"]["config"]
-    # Override the model endpoint at runtime (not via intervention) so the
-    # replayed agent uses the active LLM API instead of the baseline's endpoint.
-    if os.environ.get("BINGXING_MODEL"):
-        model_name = os.environ["BINGXING_MODEL"]
-        if "/" not in model_name:
-            model_name = "openai/" + model_name
-        model_config["model_name"] = model_name
-    if os.environ.get("BINGXING_URL"):
-        model_config.setdefault("model_kwargs", {})["api_base"] = \
-            os.environ["BINGXING_URL"].rstrip("/").removesuffix("/chat/completions")
     model = get_model(config=model_config)
+    # Override the model endpoint on the live model object (NOT on model_config)
+    # so the revision/intervention layer records the original config unchanged
+    # and the replayed agent still uses the active LLM API.
+    if os.environ.get("BINGXING_MODEL") or os.environ.get("BINGXING_URL"):
+        _override_model_endpoint(model)
     agent_config = state["config"]["agent"]
     environment_config = state["config"]["environment"] | {"image": plan["base_contract"]["image_id"]}
     trajectory = version_root / "run" / "trajectory.json"
