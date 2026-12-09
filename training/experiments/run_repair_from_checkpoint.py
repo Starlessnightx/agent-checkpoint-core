@@ -29,6 +29,14 @@ def main():
     rows = [json.loads(line) for line in args.dataset.read_text().splitlines() if line.strip()]
     row = next(item for item in rows if item["instance_id"] == args.instance)
     os.environ["OPENAI_API_KEY"] = os.environ["BINGXING_TOKEN"]
+    if os.environ.get("BINGXING_URL"):
+        os.environ["OPENAI_API_BASE"] = os.environ["BINGXING_URL"].rstrip("/").removesuffix("/chat/completions")
+    if os.environ.get("BINGXING_MODEL"):
+        # Prefix with openai/ so litellm uses the OpenAI-compatible provider against OPENAI_API_BASE.
+        model_name = os.environ["BINGXING_MODEL"]
+        if "/" not in model_name:
+            model_name = "openai/" + model_name
+        os.environ["MSWEA_MODEL_NAME"] = model_name
     task_root = args.root / "tasks" / args.instance
     version_root = task_root / "repairs" / args.version
     strategy = json.loads((version_root / "strategy.json").read_text())
@@ -55,6 +63,16 @@ def main():
     plan = repo.resolve_restore_plan(source_checkpoint, verify=True)
     state = repo.load_agent(source_checkpoint)
     model_config = state["config"]["model"]["config"]
+    # Override the model endpoint at runtime (not via intervention) so the
+    # replayed agent uses the active LLM API instead of the baseline's endpoint.
+    if os.environ.get("BINGXING_MODEL"):
+        model_name = os.environ["BINGXING_MODEL"]
+        if "/" not in model_name:
+            model_name = "openai/" + model_name
+        model_config["model_name"] = model_name
+    if os.environ.get("BINGXING_URL"):
+        model_config.setdefault("model_kwargs", {})["api_base"] = \
+            os.environ["BINGXING_URL"].rstrip("/").removesuffix("/chat/completions")
     model = get_model(config=model_config)
     agent_config = state["config"]["agent"]
     environment_config = state["config"]["environment"] | {"image": plan["base_contract"]["image_id"]}
