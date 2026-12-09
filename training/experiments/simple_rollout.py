@@ -85,10 +85,14 @@ def main():
     agent = None
 
     try:
-        # Build a minimal coordinator for checkpoint recording.
+        # Use the SAME revision as source (no revision change → no intervention
+        # required). The agent-framework patch is active via PYTHONPATH, and the
+        # model endpoint override is on the live object. This bypasses the
+        # intervention/revision verification that causes Conflict on stale records.
+        source_revision_id = repo.get_checkpoint(source_checkpoint)["revision_id"]
         run = repo.start_run(
             head_record["branch_id"],
-            repo.get_checkpoint(source_checkpoint)["revision_id"],
+            source_revision_id,
             "simple-rollout-" + str(int(time.time())),
             intervention_id=None,
             tail_policy="discard-in-isolated-clone",
