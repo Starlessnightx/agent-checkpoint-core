@@ -101,11 +101,6 @@ def main():
         source_revision_id, target_revision_id, changes,
         "Apply the isolated Evolver Agent source patch while retaining the original checkpoint framework.",
     )
-    # Override the model endpoint on the live object AFTER intervention is
-    # recorded, so the revision/intervention layer sees the original config
-    # but the replayed agent calls the active LLM endpoint.
-    if os.environ.get("BINGXING_MODEL") or os.environ.get("BINGXING_URL"):
-        _override_model_endpoint(model)
 
     task_row = repo._one("tasks", baseline["checkpoint_task_id"])
     spec = batch_spec(
@@ -136,6 +131,12 @@ def main():
     started = time.time()
     try:
         agent = coordinator.restore_agent(model, agent_overrides=agent_overrides)
+        # Override the model endpoint AFTER restore_agent (which calls
+        # adapter_intervention and checks config consistency). The agent
+        # holds a reference to the same model object, so this makes
+        # continue_run() use the active endpoint without triggering Conflict.
+        if os.environ.get("BINGXING_MODEL") or os.environ.get("BINGXING_URL"):
+            _override_model_endpoint(model)
         result = agent.continue_run()
         agent.save(trajectory)
         status = result.get("exit_status") or "completed"
