@@ -1,0 +1,12 @@
+{"task_id": "astropy__astropy-12907", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "astropy__astropy-12907", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "astropy__astropy-12907", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "django__django-10914", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "matplotlib__matplotlib-18869", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "mwaskom__seaborn-2848", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "pallets__flask-4045", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "psf__requests-1963", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "pydata__xarray-3364", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "pylint-dev__pylint-5859", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "pytest-dev__pytest-11143", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}
+{"task_id": "scikit-learn__scikit-learn-10297", "strategy_id": "repairs", "reward": null, "eligible": false, "status": "infrastructure_unassessed", "advantage": null}

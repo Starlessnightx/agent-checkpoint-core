@@ -1,0 +1,167 @@
+{
+  "rows": [
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-001",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-002",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-003",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "django__django-10914",
+      "strategy": "strategy-001",
+      "resolved": true,
+      "node_fixed": false,
+      "old_reward": 0.4478723404255319,
+      "new_reward": 0.5,
+      "new_task_completed": true,
+      "node_disagreement": true
+    },
+    {
+      "task_id": "django__django-10914",
+      "strategy": "strategy-003",
+      "resolved": true,
+      "node_fixed": false,
+      "old_reward": 0.46595744680851064,
+      "new_reward": 0.5,
+      "new_task_completed": true,
+      "node_disagreement": true
+    },
+    {
+      "task_id": "matplotlib__matplotlib-18869",
+      "strategy": "strategy-001",
+      "resolved": true,
+      "node_fixed": false,
+      "old_reward": 0.4531914893617021,
+      "new_reward": 0.5,
+      "new_task_completed": true,
+      "node_disagreement": true
+    },
+    {
+      "task_id": "matplotlib__matplotlib-18869",
+      "strategy": "strategy-003",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-001",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-003",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-001",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-002",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategy": "strategy-001",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategy": "strategy-002",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategy": "strategy-003",
+      "resolved": false,
+      "node_fixed": true,
+      "old_reward": 0.46702127659574466,
+      "new_reward": 0.5,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "pydata__xarray-3364",
+      "strategy": "strategy-001",
+      "resolved": false,
+      "node_fixed": false,
+      "old_reward": 0.0,
+      "new_reward": 0.0,
+      "new_task_completed": false,
+      "node_disagreement": false
+    },
+    {
+      "task_id": "pydata__xarray-3364",
+      "strategy": "strategy-003",
+      "resolved": true,
+      "node_fixed": false,
+      "old_reward": 0.46063829787234045,
+      "new_reward": 0.5,
+      "new_task_completed": true,
+      "node_disagreement": true
+    }
+  ],
+  "violations": [],
+  "invariant_holds": true,
+  "row_count": 16
+}

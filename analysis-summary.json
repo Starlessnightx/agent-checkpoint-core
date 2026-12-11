@@ -1,0 +1,8 @@
+[
+  {
+    "instance_id": "pallets__flask-4045",
+    "status": "analyzed",
+    "suspicious_steps": 5,
+    "analysis": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/analysis/baseline"
+  }
+]

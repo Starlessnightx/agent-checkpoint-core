@@ -1,0 +1,694 @@
+[
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "evo-refined-010",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "repair-002",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "repair-003",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "strategy-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "strategy-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "strategy-004",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "strategy-005",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "astropy__astropy-12907",
+    "strategy": "verification_gate",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "django__django-10914",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "django__django-10914",
+    "strategy": "strategy-001",
+    "reward": 0.4478723404255319,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "django__django-10914",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "django__django-10914",
+    "strategy": "strategy-003",
+    "reward": 0.46595744680851064,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "matplotlib__matplotlib-18869",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "matplotlib__matplotlib-18869",
+    "strategy": "strategy-001",
+    "reward": 0.4531914893617021,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "matplotlib__matplotlib-18869",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "matplotlib__matplotlib-18869",
+    "strategy": "strategy-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "a-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b10-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b10-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b10-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b10-004",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b3-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b3-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b3-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "b3-004",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "cat-001",
+    "error": "7, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/cat-001/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "cat-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "cat-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "cat2-001",
+    "error": ", in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/cat2-001/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "cat2-002",
+    "error": ", in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/cat2-002/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "cat2-003",
+    "error": ", in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/cat2-003/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "ds-001",
+    "error": "37, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/ds-001/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "p-001",
+    "error": "537, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/p-001/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "s-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "s-002",
+    "reward": 0.41818181818181815,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "s-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "s-004",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "strategy-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "strategy-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "strategy-004",
+    "reward": 0.451063829787234,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "mwaskom__seaborn-2848",
+    "strategy": "strategy-005",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b3-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b3-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b3-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b3-004",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b5-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b5-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "b5-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "repair-001",
+    "error": ", in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/repairs/repair-001/run/trajectory.json'\n"
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "strategy-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "strategy-003",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "strategy-004",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pallets__flask-4045",
+    "strategy": "strategy-005",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "psf__requests-1963",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "psf__requests-1963",
+    "strategy": "strategy-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "psf__requests-1963",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "psf__requests-1963",
+    "strategy": "strategy-003",
+    "reward": 0.46702127659574466,
+    "node_fixed": true,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pydata__xarray-3364",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pydata__xarray-3364",
+    "strategy": "strategy-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": false,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pydata__xarray-3364",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pydata__xarray-3364",
+    "strategy": "strategy-003",
+    "reward": 0.46063829787234045,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "pylint-dev__pylint-5859",
+    "strategy": "b14-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pylint-dev__pylint-5859",
+    "strategy": "b6-001",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pylint-dev__pylint-5859",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pylint-dev__pylint-5859",
+    "strategy": "strategy-001",
+    "reward": 0.4819148936170213,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "pylint-dev__pylint-5859",
+    "strategy": "strategy-002",
+    "reward": 0.4765957446808511,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "pylint-dev__pylint-5859",
+    "strategy": "strategy-003",
+    "reward": 0.4776595744680851,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "pytest-dev__pytest-11143",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pytest-dev__pytest-11143",
+    "strategy": "strategy-001",
+    "reward": 0.46063829787234045,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "pytest-dev__pytest-11143",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "pytest-dev__pytest-11143",
+    "strategy": "strategy-003",
+    "reward": 0.46914893617021275,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "scikit-learn__scikit-learn-10297",
+    "strategy": "repair-001",
+    "reward": null,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": false,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "scikit-learn__scikit-learn-10297",
+    "strategy": "strategy-001",
+    "reward": 0.48404255319148937,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  },
+  {
+    "task_id": "scikit-learn__scikit-learn-10297",
+    "strategy": "strategy-002",
+    "reward": 0.0,
+    "node_fixed": false,
+    "resolved": null,
+    "eligible": true,
+    "node_disagreement": null
+  },
+  {
+    "task_id": "scikit-learn__scikit-learn-10297",
+    "strategy": "strategy-003",
+    "reward": 0.48404255319148937,
+    "node_fixed": false,
+    "resolved": true,
+    "eligible": true,
+    "node_disagreement": true
+  }
+]

@@ -1,0 +1,679 @@
+{
+  "rows": [
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 7,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 8
+    },
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 7,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 7
+    },
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 7,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 3
+    },
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-004",
+      "focus": "prompt_refinement",
+      "source_step_id": 7,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 9
+    },
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategy": "strategy-005",
+      "focus": "loop_history_aware",
+      "source_step_id": 7,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 10
+    },
+    {
+      "task_id": "django__django-10914",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 6,
+      "reward": 0.4478723404255319,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 49
+    },
+    {
+      "task_id": "django__django-10914",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 6,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "NameError",
+      "steps": 1
+    },
+    {
+      "task_id": "django__django-10914",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 6,
+      "reward": 0.46595744680851064,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 32
+    },
+    {
+      "task_id": "matplotlib__matplotlib-18869",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 1,
+      "reward": 0.4531914893617021,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 44
+    },
+    {
+      "task_id": "matplotlib__matplotlib-18869",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 1,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "NameError",
+      "steps": 1
+    },
+    {
+      "task_id": "matplotlib__matplotlib-18869",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 1,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 35
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 52
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "NameError",
+      "steps": 1
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 41
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-004",
+      "focus": "prompt_refinement",
+      "source_step_id": 3,
+      "reward": 0.451063829787234,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 46
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategy": "strategy-005",
+      "focus": "loop_history_aware",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "AttributeError",
+      "steps": 1
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 21
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 20
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "ValueError",
+      "steps": 17
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-004",
+      "focus": "prompt_refinement",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 23
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategy": "strategy-005",
+      "focus": "loop_history_aware",
+      "source_step_id": 3,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 25
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 6,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 29
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 6,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 20
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 6,
+      "reward": 0.46702127659574466,
+      "node_fixed": true,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 31
+    },
+    {
+      "task_id": "pydata__xarray-3364",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 12,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": false,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "Submitted",
+      "steps": 89
+    },
+    {
+      "task_id": "pydata__xarray-3364",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 12,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "NameError",
+      "steps": 1
+    },
+    {
+      "task_id": "pydata__xarray-3364",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 12,
+      "reward": 0.46063829787234045,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 37
+    },
+    {
+      "task_id": "pylint-dev__pylint-5859",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 6,
+      "reward": 0.4819148936170213,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 17
+    },
+    {
+      "task_id": "pylint-dev__pylint-5859",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 6,
+      "reward": 0.4765957446808511,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 22
+    },
+    {
+      "task_id": "pylint-dev__pylint-5859",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 6,
+      "reward": 0.4776595744680851,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 21
+    },
+    {
+      "task_id": "pytest-dev__pytest-11143",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 1,
+      "reward": 0.46063829787234045,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 37
+    },
+    {
+      "task_id": "pytest-dev__pytest-11143",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 1,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "NameError",
+      "steps": 1
+    },
+    {
+      "task_id": "pytest-dev__pytest-11143",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 1,
+      "reward": 0.46914893617021275,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 29
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-10297",
+      "strategy": "strategy-001",
+      "focus": "verification_gate",
+      "source_step_id": 6,
+      "reward": 0.48404255319148937,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 15
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-10297",
+      "strategy": "strategy-002",
+      "focus": "evidence_driven_recovery",
+      "source_step_id": 6,
+      "reward": 0.0,
+      "node_fixed": false,
+      "task_completed": false,
+      "resolved": null,
+      "eligible": true,
+      "node_disagreement": null,
+      "run_status": "NameError",
+      "steps": 1
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-10297",
+      "strategy": "strategy-003",
+      "focus": "submission_integrity",
+      "source_step_id": 6,
+      "reward": 0.48404255319148937,
+      "node_fixed": false,
+      "task_completed": true,
+      "resolved": true,
+      "eligible": true,
+      "node_disagreement": true,
+      "run_status": "Submitted",
+      "steps": 15
+    }
+  ],
+  "by_focus": {
+    "evidence_driven_recovery": {
+      "n": 10,
+      "evaluated": 10,
+      "resolved": 1,
+      "avg_reward": 0.04765957446808511,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4765957446808511,
+        0.0,
+        0.0
+      ]
+    },
+    "loop_history_aware": {
+      "n": 3,
+      "evaluated": 3,
+      "resolved": 0,
+      "avg_reward": 0.0,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "prompt_refinement": {
+      "n": 3,
+      "evaluated": 3,
+      "resolved": 1,
+      "avg_reward": 0.150354609929078,
+      "rewards": [
+        0.0,
+        0.451063829787234,
+        0.0
+      ]
+    },
+    "submission_integrity": {
+      "n": 10,
+      "evaluated": 10,
+      "resolved": 5,
+      "avg_reward": 0.2824468085106383,
+      "rewards": [
+        0.0,
+        0.46595744680851064,
+        0.0,
+        0.0,
+        0.0,
+        0.46702127659574466,
+        0.46063829787234045,
+        0.4776595744680851,
+        0.46914893617021275,
+        0.48404255319148937
+      ]
+    },
+    "verification_gate": {
+      "n": 10,
+      "evaluated": 10,
+      "resolved": 5,
+      "avg_reward": 0.23276595744680853,
+      "rewards": [
+        0.0,
+        0.4478723404255319,
+        0.4531914893617021,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4819148936170213,
+        0.46063829787234045,
+        0.48404255319148937
+      ]
+    }
+  },
+  "by_task": {
+    "astropy__astropy-12907": {
+      "n": 5,
+      "best": {
+        "strategy": "strategy-001",
+        "focus": "verification_gate",
+        "reward": 0.0
+      },
+      "resolved_any": false
+    },
+    "django__django-10914": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-003",
+        "focus": "submission_integrity",
+        "reward": 0.46595744680851064
+      },
+      "resolved_any": true
+    },
+    "matplotlib__matplotlib-18869": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-001",
+        "focus": "verification_gate",
+        "reward": 0.4531914893617021
+      },
+      "resolved_any": true
+    },
+    "mwaskom__seaborn-2848": {
+      "n": 5,
+      "best": {
+        "strategy": "strategy-004",
+        "focus": "prompt_refinement",
+        "reward": 0.451063829787234
+      },
+      "resolved_any": true
+    },
+    "pallets__flask-4045": {
+      "n": 5,
+      "best": {
+        "strategy": "strategy-001",
+        "focus": "verification_gate",
+        "reward": 0.0
+      },
+      "resolved_any": false
+    },
+    "psf__requests-1963": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-003",
+        "focus": "submission_integrity",
+        "reward": 0.46702127659574466
+      },
+      "resolved_any": false
+    },
+    "pydata__xarray-3364": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-003",
+        "focus": "submission_integrity",
+        "reward": 0.46063829787234045
+      },
+      "resolved_any": true
+    },
+    "pylint-dev__pylint-5859": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-001",
+        "focus": "verification_gate",
+        "reward": 0.4819148936170213
+      },
+      "resolved_any": true
+    },
+    "pytest-dev__pytest-11143": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-003",
+        "focus": "submission_integrity",
+        "reward": 0.46914893617021275
+      },
+      "resolved_any": true
+    },
+    "scikit-learn__scikit-learn-10297": {
+      "n": 3,
+      "best": {
+        "strategy": "strategy-001",
+        "focus": "verification_gate",
+        "reward": 0.48404255319148937
+      },
+      "resolved_any": true
+    }
+  },
+  "baseline_deltas": []
+}

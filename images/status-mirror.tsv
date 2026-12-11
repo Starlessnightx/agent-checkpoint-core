@@ -1,0 +1,10 @@
+ghcr.io/epoch-research/swe-bench.eval.x86_64.astropy__astropy-12907:latest	sha256:4edc0fac6ccaa4fd16f69e482e81136a55b1d02b329c24c73b08bbf9d87f11a1
+ghcr.io/epoch-research/swe-bench.eval.x86_64.django__django-10914:latest	sha256:bd57c72a2e63bc912e80e67d37f3396d8ec602676a729b9e85c33757d08c080e
+ghcr.io/epoch-research/swe-bench.eval.x86_64.matplotlib__matplotlib-18869:latest	sha256:127e031416af0d858cc27accbee84ce0de0c310e483d012376a3c6a9e6dce965
+ghcr.io/epoch-research/swe-bench.eval.x86_64.mwaskom__seaborn-2848:latest	sha256:03de3ef855c5446b59a21a6b53c0107ec19331a6d90afe507690560cb2bdcf77
+ghcr.io/epoch-research/swe-bench.eval.x86_64.pallets__flask-4045:latest	sha256:0cd945f830f19ffa17ac91a0a6d640d2cf8357a8540c1753ec939f7ae5a8d568
+ghcr.io/epoch-research/swe-bench.eval.x86_64.psf__requests-1963:latest	sha256:8a02ebff866cb7939b225f1bc65d438981ea620d42918211af72e8500cae5cb8
+ghcr.io/epoch-research/swe-bench.eval.x86_64.pydata__xarray-3364:latest	sha256:5a32cf79c05cc8bb9cdca2553862b88a9ef682c2c1bd81e8027d41e4f8740e1e
+ghcr.io/epoch-research/swe-bench.eval.x86_64.pylint-dev__pylint-5859:latest	sha256:7ea5d1ecc85b9c36e19bc5ea2ca592d150463ebda26136034fc4d72f5577493d
+ghcr.io/epoch-research/swe-bench.eval.x86_64.pytest-dev__pytest-11143:latest	sha256:962aff455587034652ca1ae5f2c1ff73808c001538029ab775773e51a973b7bf
+ghcr.io/epoch-research/swe-bench.eval.x86_64.scikit-learn__scikit-learn-10297:latest	sha256:a49b7144a2af2218796dda637f7a62affbbe3f6dc5afbfda0aea6b1e557fcdd7

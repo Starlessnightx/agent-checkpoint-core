@@ -1,0 +1,51 @@
+{
+  "upstream_sha": "04d809ceab9df28f9adaed044884180159172930",
+  "reference_sha": "b8649a49011315e982706f3708acd7567cadc9f0",
+  "mini_version": "2.4.6",
+  "default_and_legacy_tests": 49,
+  "joined_tests": 10,
+  "unique_tests_passed": 59,
+  "docker_image": "harness-task-dna-storage-codec-1794815540402157000:latest",
+  "checks": [
+    "source-container removal before restore",
+    "fresh containers and agent history/counters equality",
+    "two independent forks",
+    "branch of branch",
+    "file modification/deletion/mode/symlink",
+    "new OS process resume",
+    "dependency closure export verification",
+    "terminal continuation refused",
+    "background process refusal without head update",
+    "timeout orphan process refusal",
+    "unsafe Docker options/mount refusal",
+    "quota refusal without head update",
+    "corrupt/truncated pack refusal",
+    "missing parent refusal",
+    "path escape refusal",
+    "SIGKILL during capture and lease recovery",
+    "credential variable-name handling",
+    "budget/error counters/global billing separation",
+    "strict configuration drift refusal",
+    "nonquiescent snapshot deferral without head publication",
+    "atomic sanitized trajectory and secret-output refusal",
+    "702-file layer and hardlink restoration beyond command-line metadata limits",
+    "final code restores real step10 checkpoint without additional model queries",
+    "same-size same-mtime content rewrite, parent directory metadata and hardlink restoration"
+  ],
+  "not_exercised": [
+    "actual physical disk failure",
+    "cross-platform Docker image restore",
+    "ACL/xattr preservation (unsupported)",
+    "provider-side sessions (unsupported)"
+  ],
+  "warnings": [
+    "test environment pytest lacks asyncio plugin; two unrelated config-option warnings"
+  ],
+  "paid_science_validation": "completed; new-process/new-container continuation submitted, original verifier reward 0 (capacity insufficient)",
+  "final_regression": "57 passed; final streamed transport: large/hardlink restore and cross-process/export checks passed",
+  "final_revision_restore_verified": true,
+  "paid_science_reward": 0,
+  "owned_containers_remaining": 0,
+  "export_closure_and_image_verified": true,
+  "latest_full_trajectory_run": "benchmark_runs/science-full-trajectory-20261117/report.json"
+}

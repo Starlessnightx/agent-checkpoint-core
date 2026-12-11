@@ -1,0 +1,496 @@
+{
+  "complete": false,
+  "totals": {
+    "tasks": 10,
+    "strategies": 36,
+    "rollouts": 36,
+    "analyses": 36,
+    "official_evaluations": 28,
+    "resolved": 12,
+    "rewards": 36
+  },
+  "tasks": [
+    {
+      "task_id": "astropy__astropy-12907",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/astropy__astropy-12907/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 8,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/astropy__astropy-12907/repairs/strategy-002",
+          "status": "Submitted",
+          "steps": 7,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/astropy__astropy-12907/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 3,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-004",
+          "path": "/home/bwren/agent_checkpoint/tasks/astropy__astropy-12907/repairs/strategy-004",
+          "status": "Submitted",
+          "steps": 9,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-005",
+          "path": "/home/bwren/agent_checkpoint/tasks/astropy__astropy-12907/repairs/strategy-005",
+          "status": "Submitted",
+          "steps": 10,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "django__django-10914",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/django__django-10914/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 49,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.4478723404255319
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/django__django-10914/repairs/strategy-002",
+          "status": "NameError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/django__django-10914/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 32,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.46595744680851064
+        }
+      ]
+    },
+    {
+      "task_id": "matplotlib__matplotlib-18869",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/matplotlib__matplotlib-18869/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 44,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.4531914893617021
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/matplotlib__matplotlib-18869/repairs/strategy-002",
+          "status": "NameError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/matplotlib__matplotlib-18869/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 35,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "mwaskom__seaborn-2848",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 52,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/strategy-002",
+          "status": "NameError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 41,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-004",
+          "path": "/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/strategy-004",
+          "status": "Submitted",
+          "steps": 46,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.451063829787234
+        },
+        {
+          "name": "strategy-005",
+          "path": "/home/bwren/agent_checkpoint/tasks/mwaskom__seaborn-2848/repairs/strategy-005",
+          "status": "AttributeError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "pallets__flask-4045",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 21,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/repairs/strategy-002",
+          "status": "Submitted",
+          "steps": 20,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/repairs/strategy-003",
+          "status": "ValueError",
+          "steps": 17,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-004",
+          "path": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/repairs/strategy-004",
+          "status": "Submitted",
+          "steps": 23,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-005",
+          "path": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/repairs/strategy-005",
+          "status": "Submitted",
+          "steps": 25,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        }
+      ]
+    },
+    {
+      "task_id": "psf__requests-1963",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/psf__requests-1963/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 29,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/psf__requests-1963/repairs/strategy-002",
+          "status": "Submitted",
+          "steps": 20,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/psf__requests-1963/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 31,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.46702127659574466
+        }
+      ]
+    },
+    {
+      "task_id": "pydata__xarray-3364",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/pydata__xarray-3364/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 89,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": false,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/pydata__xarray-3364/repairs/strategy-002",
+          "status": "NameError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/pydata__xarray-3364/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 37,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.46063829787234045
+        }
+      ]
+    },
+    {
+      "task_id": "pylint-dev__pylint-5859",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/pylint-dev__pylint-5859/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 17,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.4819148936170213
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/pylint-dev__pylint-5859/repairs/strategy-002",
+          "status": "Submitted",
+          "steps": 22,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.4765957446808511
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/pylint-dev__pylint-5859/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 21,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.4776595744680851
+        }
+      ]
+    },
+    {
+      "task_id": "pytest-dev__pytest-11143",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/pytest-dev__pytest-11143/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 37,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.46063829787234045
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/pytest-dev__pytest-11143/repairs/strategy-002",
+          "status": "NameError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/pytest-dev__pytest-11143/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 29,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.46914893617021275
+        }
+      ]
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-10297",
+      "strategies": [
+        {
+          "name": "strategy-001",
+          "path": "/home/bwren/agent_checkpoint/tasks/scikit-learn__scikit-learn-10297/repairs/strategy-001",
+          "status": "Submitted",
+          "steps": 15,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.48404255319148937
+        },
+        {
+          "name": "strategy-002",
+          "path": "/home/bwren/agent_checkpoint/tasks/scikit-learn__scikit-learn-10297/repairs/strategy-002",
+          "status": "NameError",
+          "steps": 1,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": null,
+          "reward": 0.0
+        },
+        {
+          "name": "strategy-003",
+          "path": "/home/bwren/agent_checkpoint/tasks/scikit-learn__scikit-learn-10297/repairs/strategy-003",
+          "status": "Submitted",
+          "steps": 15,
+          "trajectory": true,
+          "patch": true,
+          "checkpoint_verified": true,
+          "analysis": true,
+          "task_completed": true,
+          "reward": 0.48404255319148937
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+initial_harness:
+  source: ../..
+  config: executor.yaml
+task_manifest: tasks.yaml
+evolver:
+  request_timeout_seconds: 120
+  max_model_retries: 3
+  max_model_calls: 40
+evolution:
+  max_evolution_rounds: 2
+full_epoch:
+  every_evolution_rounds: 1
+  validation_repeats: 1
+  max_epochs: 2

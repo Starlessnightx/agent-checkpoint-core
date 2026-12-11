@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-trajectory-analyzer"
+version = "0.1.0"
+description = "Evidence-grounded anomaly localization for agent trajectories"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+train = ["torch>=2.1"]
+
+[project.scripts]
+agent-trajectory-analyzer = "agent_trajectory_analyzer.cli:main"
+agent-repair-grpo = "agent_repair_grpo.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent_trajectory_analyzer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["tests/results", "tests/artifacts"]
+

@@ -1,0 +1,12 @@
+{
+  "tasks": 10,
+  "repair_nodes": 30,
+  "executed": 12,
+  "pending": 18,
+  "baseline_complete": true,
+  "artifacts": {
+    "manifest": "/home/bwren/agent_checkpoint/FINAL_MANIFEST.json",
+    "grpo": "/home/bwren/agent_checkpoint/grpo_samples.jsonl",
+    "reward_summary": "/home/bwren/agent_checkpoint/reward_summary.json"
+  }
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "instance_id": "pallets__flask-4045",
+    "status": "Submitted",
+    "steps": 26,
+    "submission_chars": 988,
+    "trajectory": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/baseline/trajectory.json",
+    "checkpoint_store": "/home/bwren/agent_checkpoint/tasks/pallets__flask-4045/checkpoints",
+    "checkpoint_head": "bd1e7c46d8fd42d6a376d78899004423",
+    "checkpoint_count": 2,
+    "checkpoint_verified": true,
+    "checkpoint_run_id": "fa8e3405daa2428f9d7fdaf65d5f4c71",
+    "captures": [
+      {
+        "checkpoint": "7c88d4669b684f92aa09b5089a9beea6",
+        "capture_seconds": 37.264283418655396,
+        "peak_rss_bytes": 597467136
+      },
+      {
+        "checkpoint": "bd1e7c46d8fd42d6a376d78899004423",
+        "capture_seconds": 16.83698534965515,
+        "peak_rss_bytes": 630865920
+      }
+    ],
+    "elapsed_seconds": 144.223
+  }
+]

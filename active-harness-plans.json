@@ -1,0 +1,21 @@
+{
+  "astropy__astropy-12907": [
+    {
+      "name": "verification_gate",
+      "path": "/home/bwren/agent_checkpoint/tasks/astropy__astropy-12907/repairs/verification_gate",
+      "rollout": "Submitted",
+      "node_fixed": false,
+      "reward": 0.0,
+      "task_tests": "pending"
+    }
+  ],
+  "django__django-10914": [],
+  "matplotlib__matplotlib-18869": [],
+  "pydata__xarray-3364": [],
+  "mwaskom__seaborn-2848": [],
+  "psf__requests-1963": [],
+  "pallets__flask-4045": [],
+  "pylint-dev__pylint-5859": [],
+  "pytest-dev__pytest-11143": [],
+  "scikit-learn__scikit-learn-10297": []
+}

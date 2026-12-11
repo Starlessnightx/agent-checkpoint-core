@@ -1,0 +1,590 @@
+{
+  "schema_version": 2,
+  "objective_status": "incomplete",
+  "objective": "Per-task original checkpoint trajectory and verified snapshot; trajectory analysis; multiple independent Evolver repair-agent versions with continuation trajectories, results, reward, post-run analysis; retain checkpoint framework.",
+  "task_count": 10,
+  "totals": {
+    "baseline_trajectory": 10,
+    "baseline_checkpoint_verified": 10,
+    "baseline_analysis": 10,
+    "baseline_patch": 5,
+    "repair_strategy": 3,
+    "repair_trajectory": 12,
+    "eligible_reward": 1,
+    "repair_analysis": 13
+  },
+  "tasks": [
+    {
+      "instance_id": "astropy__astropy-12907",
+      "baseline": {
+        "status": "Submitted",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 10,
+        "checkpoint_head": "365fa3b7c8714369805a43831f1a613f",
+        "analysis": true,
+        "patch": true
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": true,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": true,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "evo-refined-010",
+          "strategy": "verification_gate_after_edit",
+          "generation_status": "evolver_reflector_revision",
+          "candidate_framework": true,
+          "proposal_valid": true,
+          "run_status": "LimitsExceeded",
+          "trajectory": true,
+          "source_checkpoint_id": "73f8e6c9bf3c464081eaa8e789f955f5",
+          "checkpoint_verified": true,
+          "checkpoint_count": 32,
+          "patch": true,
+          "reward_status": "evaluated",
+          "reward": 0.0,
+          "reward_eligible": true,
+          "node_fixed": false,
+          "task_completed": false,
+          "analysis": true,
+          "analysis_outcome": "unknown"
+        }
+      ]
+    },
+    {
+      "instance_id": "django__django-10914",
+      "baseline": {
+        "status": "CalledProcessError",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 22,
+        "checkpoint_head": "304fce1ad925422aae73cf71cdc1daaa",
+        "analysis": true,
+        "patch": false
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "matplotlib__matplotlib-18869",
+      "baseline": {
+        "status": "CalledProcessError",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 9,
+        "checkpoint_head": "b41cde8a0fc648dba3112f0bd455d5d9",
+        "analysis": true,
+        "patch": false
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "mwaskom__seaborn-2848",
+      "baseline": {
+        "status": "LimitsExceeded",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 3,
+        "checkpoint_head": "bdd5086bc2d64794a8b125ff6525adf2",
+        "analysis": true,
+        "patch": false
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "pallets__flask-4045",
+      "baseline": {
+        "status": "Submitted",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 2,
+        "checkpoint_head": "bd1e7c46d8fd42d6a376d78899004423",
+        "analysis": true,
+        "patch": true
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "candidate_failed_pre_run",
+          "trajectory": false,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "psf__requests-1963",
+      "baseline": {
+        "status": "LimitsExceeded",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 32,
+        "checkpoint_head": "53e4b85774ff4812a3936a905012d535",
+        "analysis": true,
+        "patch": false
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "pydata__xarray-3364",
+      "baseline": {
+        "status": "post_checkpoint_timeout",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 30,
+        "checkpoint_head": "75e30e80b92e4b2abf1ff4c1195d9f48",
+        "analysis": true,
+        "patch": false
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "pylint-dev__pylint-5859",
+      "baseline": {
+        "status": "Submitted",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 27,
+        "checkpoint_head": "b2768f5941e84021b96dbbfec170c26b",
+        "analysis": true,
+        "patch": true
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "pytest-dev__pytest-11143",
+      "baseline": {
+        "status": "Submitted",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 26,
+        "checkpoint_head": "cf304f4c7a2e423b9f0ddd4fea762319",
+        "analysis": true,
+        "patch": true
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    },
+    {
+      "instance_id": "scikit-learn__scikit-learn-10297",
+      "baseline": {
+        "status": "Submitted",
+        "trajectory": true,
+        "checkpoint_verified": true,
+        "checkpoint_count": 22,
+        "checkpoint_head": "81dcd1627af549c4a35108e67fe49b8d",
+        "analysis": true,
+        "patch": true
+      },
+      "repairs": [
+        {
+          "version": "repair-001",
+          "strategy": "verification_gate",
+          "generation_status": "fallback_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "repair_run_timeout_after_trajectory",
+          "trajectory": true,
+          "reward_status": "infrastructure_unassessed",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": true
+        },
+        {
+          "version": "repair-002",
+          "strategy": "evidence_driven_recovery",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        },
+        {
+          "version": "repair-003",
+          "strategy": "submission_integrity",
+          "generation_status": "strategy_template",
+          "candidate_framework": true,
+          "proposal_valid": false,
+          "run_status": "not_run",
+          "trajectory": false,
+          "reward_status": "missing",
+          "reward": null,
+          "reward_eligible": false,
+          "analysis": false
+        }
+      ]
+    }
+  ],
+  "blockers": [
+    "Repair branches need valid Evolver source patches and completed runs from suspicious checkpoints.",
+    "Reward evaluations need node-specific verifier evidence and SWE-bench task completion evidence; infrastructure timeouts are unassessed, not zero.",
+    "Some existing repair directories contain strategy placeholders or incomplete runs and are not counted as valid completed outputs.",
+    "The first Evolver repair rollout is evaluated but did not submit. Extend the usable continuation budget and correct the broad-test gate so a patch-file diff command is not mistaken for a source edit; then repeat valid strategy runs across the remaining Lite-10 tasks."
+  ],
+  "latest_attempt": {
+    "at": "2026-12-04 21:27 Asia/Shanghai",
+    "operation": "Astropy evo-refined-010 checkpoint continuation, analysis, and planned reward",
+    "status": "evaluated_unsubmitted",
+    "source_step_id": 7,
+    "source_checkpoint_id": "73f8e6c9bf3c464081eaa8e789f955f5",
+    "checkpoint_chain_verified": true,
+    "continuation_calls": 24,
+    "agent_exit_status": "LimitsExceeded",
+    "patch_saved": true,
+    "trajectory_analysis_saved": true,
+    "reward": 0.0,
+    "node_fixed": false,
+    "task_completed": false,
+    "note": "Reward is an evaluated result under the planned binary node gate/task completion/step cost. Broad full-suite verification after the latest edit did not pass; three submission attempts were blocked, and no successful task submission occurred."
+  }
+}
